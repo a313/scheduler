@@ -1,6 +1,5 @@
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'dart:io';
+
 import 'package:aio/core/state_management/base_controller.dart';
 import 'package:aio/core/usecase/data_state.dart';
 import 'package:aio/core/utils/util.dart';
@@ -9,6 +8,10 @@ import 'package:aio/data/models/report_for_class.dart';
 import 'package:aio/data/models/report_for_student.dart';
 import 'package:aio/domain/usecases/event_usecases.dart';
 import 'package:aio/widgets/base/base_state_widget.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:syncfusion_flutter_xlsio/xlsio.dart';
 
@@ -73,8 +76,9 @@ class ReportController extends BaseController {
     void fillData(Event event) {
       event.students =
           allStudent.where((e) => event.invitedIds.contains(e.id)).toList();
-      event.classRoom =
-          allClassRoom.firstWhereOrNull((e) => event.classId == e.id);
+      event.classRoom = allClassRoom.firstWhereOrNull(
+        (e) => event.classId == e.id,
+      );
     }
 
     for (var event in events) {
@@ -105,12 +109,14 @@ class ReportController extends BaseController {
   void onSearchChanged(String value) {
     final lowCase = value.toLowerCase().trim();
     if (lowCase.hasText) {
-      filterReportForStudent = reportForStudent
-          .where((e) => e.student.name.toLowerCase().contains(lowCase))
-          .toList();
-      filterReportForClass = reportForClass
-          .where((e) => e.classRoom.name.toLowerCase().contains(lowCase))
-          .toList();
+      filterReportForStudent =
+          reportForStudent
+              .where((e) => e.student.name.toLowerCase().contains(lowCase))
+              .toList();
+      filterReportForClass =
+          reportForClass
+              .where((e) => e.classRoom.name.toLowerCase().contains(lowCase))
+              .toList();
       updateUI();
     } else {
       onClearSearch();
@@ -192,18 +198,16 @@ class ReportController extends BaseController {
     }
 
     final now = DateTime.now();
-    final fileName = 'Report_${now.toIso8601String()}.xlsx';
+    final fileName = 'Report_${now.toStringFormat('yyyyMMddhhmm')}.xlsx';
     final List<int> bytes = workbook.saveAsStream();
+
+    final appDir = await getApplicationDocumentsDirectory();
+    final file = await File('${appDir.path}/$fileName').writeAsBytes(bytes);
     workbook.dispose();
-
     dismissLoading();
-
-    final xfile = XFile.fromData(
-      Uint8List.fromList(bytes),
-      name: fileName,
-      mimeType: 'xlsx',
-    );
-    Share.shareXFiles([xfile], text: fileName);
+    // Share.shareXFiles([xfile], text: fileName);
+    await SharePlus.instance.share(ShareParams(files: [XFile(file.path)]));
+    file.delete();
   }
 
   void fillValueToSheet(

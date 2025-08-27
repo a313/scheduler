@@ -17,48 +17,53 @@ import 'core/utils/helper/sql_helper.dart';
 import 'firebase_options.dart';
 
 Future<void> main() async {
-  runZonedGuarded<Future<void>>(() async {
-    WidgetsFlutterBinding.ensureInitialized();
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
-    await GetStorage.init();
-    if (kDebugMode) {
-      // await DbHelper().replaceDatabase();
-      // Utils().cloneDb();
-    }
-    await DependencyInjection.injection();
-    await DeviceInfo().getDeviceInfo();
-
-    if (isMobile) {
-      FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
-      FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-          FlutterLocalNotificationsPlugin();
-      const AndroidInitializationSettings initializationSettingsAndroid =
-          AndroidInitializationSettings('app_icon');
-      const DarwinInitializationSettings initializationSettingsDarwin =
-          DarwinInitializationSettings(
-        requestSoundPermission: false,
-        requestBadgePermission: false,
-        requestAlertPermission: false,
+  runZonedGuarded<Future<void>>(
+    () async {
+      WidgetsFlutterBinding.ensureInitialized();
+      await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
       );
+      await GetStorage.init();
+      if (kDebugMode) {
+        // await DbHelper().replaceDatabase();
+        // Utils().cloneDb();
+      }
+      await DependencyInjection.injection();
+      await DeviceInfo().getDeviceInfo();
 
-      const InitializationSettings initializationSettings =
-          InitializationSettings(
-        android: initializationSettingsAndroid,
-        iOS: initializationSettingsDarwin,
-        macOS: initializationSettingsDarwin,
-      );
-      await flutterLocalNotificationsPlugin.initialize(initializationSettings);
-    }
-    tz.initializeTimeZones();
+      if (isMobile) {
+        FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
+        FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+            FlutterLocalNotificationsPlugin();
+        const AndroidInitializationSettings initializationSettingsAndroid =
+            AndroidInitializationSettings('app_icon');
+        const DarwinInitializationSettings initializationSettingsDarwin =
+            DarwinInitializationSettings(
+              requestSoundPermission: false,
+              requestBadgePermission: false,
+              requestAlertPermission: false,
+            );
 
-    runApp(const MainApp());
-  }, (error, stackTrace) {
-    debugPrint(stackTrace.toString());
-    // DebugHelper.addException(ExceptionData(error: error, stack: stackTrace));
-    if (isMobile) {
-      FirebaseCrashlytics.instance.recordError(error, stackTrace);
-    }
-  });
+        const InitializationSettings initializationSettings =
+            InitializationSettings(
+              android: initializationSettingsAndroid,
+              iOS: initializationSettingsDarwin,
+              macOS: initializationSettingsDarwin,
+            );
+        await flutterLocalNotificationsPlugin.initialize(
+          initializationSettings,
+        );
+      }
+      tz.initializeTimeZones();
+
+      runApp(const MainApp());
+    },
+    (error, stackTrace) {
+      debugPrint(stackTrace.toString());
+      // DebugHelper.addException(ExceptionData(error: error, stack: stackTrace));
+      if (isMobile) {
+        FirebaseCrashlytics.instance.recordError(error, stackTrace);
+      }
+    },
+  );
 }
