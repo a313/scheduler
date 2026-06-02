@@ -2,7 +2,7 @@ name: aio
 description: A new Flutter project.
 publish_to: 'none'
 
-version: 0.3.13+08.27.2025
+version: 0.3.14+03.06.2026
 
 environment:
   sdk: '>=3.7.2'
@@ -28,14 +28,14 @@ dependencies:
   flutter_local_notifications: any
   flutter_localizations:
     sdk: flutter
-  flutter_sticky_header: any
+  flutter_sticky_header: ^0.8.0
   flutter_svg: any
   flutter_swipe_action_cell: any
   freezed_annotation: any
   geolocator: any
   get: any
   get_storage: any
-  google_fonts: any
+  google_fonts: ^8.1.0
   http: any
   image: any
   image_cropper: any
