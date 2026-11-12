@@ -21,4 +21,8 @@ class Routes {
   static const ocrConfirm = "/ocrConfirm";
 
   static const musicDownloading = "/musicDownloading";
+
+  static const meeting = "/meeting";
+
+  static const transcriptDetail = "/transcriptDetail";
 }

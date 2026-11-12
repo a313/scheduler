@@ -1,6 +1,10 @@
 import 'package:aio/presentation/class_room/class_room_binding.dart';
 import 'package:aio/presentation/events/events_binding.dart';
 import 'package:aio/presentation/hex_to_link/hex_to_link_binding.dart';
+import 'package:aio/presentation/live_translate/live_translate_binding.dart';
+import 'package:aio/presentation/live_translate/meeting/meeting_binding.dart';
+import 'package:aio/presentation/live_translate/meeting/meeting_page.dart';
+import 'package:aio/presentation/live_translate/transcript_detail/transcript_detail_page.dart';
 import 'package:aio/presentation/lunar/lunar_binding.dart';
 import 'package:aio/presentation/periods/periods_binding.dart';
 import 'package:aio/presentation/reminder/reminder_binding.dart';
@@ -52,6 +56,7 @@ class AppPages {
         SettingBinding(),
         PeriodsBinding(),
         LunarBinding(),
+        LiveTranslateBinding(),
       ],
     ),
     GetPage(
@@ -88,6 +93,15 @@ class AppPages {
       name: Routes.editSchedule,
       page: () => const EditSchedulePage(),
       binding: EditScheduleBinding(),
+    ),
+    GetPage(
+      name: Routes.meeting,
+      page: () => const MeetingPage(),
+      binding: MeetingBinding(),
+    ),
+    GetPage(
+      name: Routes.transcriptDetail,
+      page: () => const TranscriptDetailPage(),
     ),
   ];
 }

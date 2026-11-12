@@ -5,6 +5,7 @@ import 'package:aio/core/utils/util.dart';
 import 'package:aio/domain/entities/feature.dart';
 import 'package:aio/presentation/clock/clock_page.dart';
 import 'package:aio/presentation/hex_to_link/hex_to_link_page.dart';
+import 'package:aio/presentation/live_translate/live_translate_page.dart';
 import 'package:aio/presentation/home/components/more_feature.dart';
 import 'package:aio/presentation/lunar/lunar_page.dart';
 import 'package:aio/presentation/periods/periods_page.dart';
@@ -176,6 +177,18 @@ class HomeController extends BaseController with GetTickerProviderStateMixin {
             path: 'assets/svg/Regular/LunarCalendarActive.svg',
           ),
           label: 'Lunar'.tr),
+
+      Feature(
+          key: liveTranslatePage,
+          page: const LiveTranslatePage(),
+          icon: BarIcon(
+              path: 'assets/svg/Regular/Translate.svg',
+              colorFilter: normalColor),
+          activeIcon: BarIcon(
+            path: 'assets/svg/Regular/Translate.svg',
+            colorFilter: activeColor,
+          ),
+          label: 'Translate'.tr),
 
       Feature(
           key: settingPage,

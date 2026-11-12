@@ -51,7 +51,7 @@ Future<void> main() async {
               macOS: initializationSettingsDarwin,
             );
         await flutterLocalNotificationsPlugin.initialize(
-          initializationSettings,
+          settings: initializationSettings,
         );
       }
       tz.initializeTimeZones();

@@ -1,6 +1,5 @@
-// dart format width=80
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -81,6 +80,130 @@ as List<WeatherInfo>?,
 
 }
 
+
+/// Adds pattern-matching-related methods to [Forecast].
+extension ForecastPatterns on Forecast {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Forecast value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Forecast() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Forecast value)  $default,){
+final _that = this;
+switch (_that) {
+case _Forecast():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Forecast value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Forecast() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? cityName,  String? stateCode,  String? countryCode,  num? lat,  num? lon,  String? timezone,  List<WeatherInfo>? data)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Forecast() when $default != null:
+return $default(_that.cityName,_that.stateCode,_that.countryCode,_that.lat,_that.lon,_that.timezone,_that.data);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? cityName,  String? stateCode,  String? countryCode,  num? lat,  num? lon,  String? timezone,  List<WeatherInfo>? data)  $default,) {final _that = this;
+switch (_that) {
+case _Forecast():
+return $default(_that.cityName,_that.stateCode,_that.countryCode,_that.lat,_that.lon,_that.timezone,_that.data);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? cityName,  String? stateCode,  String? countryCode,  num? lat,  num? lon,  String? timezone,  List<WeatherInfo>? data)?  $default,) {final _that = this;
+switch (_that) {
+case _Forecast() when $default != null:
+return $default(_that.cityName,_that.stateCode,_that.countryCode,_that.lat,_that.lon,_that.timezone,_that.data);case _:
+  return null;
+
+}
+}
+
+}
 
 /// @nodoc
 
@@ -235,6 +358,130 @@ as List<WeatherInfo>?,
 
 }
 
+
+/// Adds pattern-matching-related methods to [CurrentWeather].
+extension CurrentWeatherPatterns on CurrentWeather {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CurrentWeather value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CurrentWeather() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CurrentWeather value)  $default,){
+final _that = this;
+switch (_that) {
+case _CurrentWeather():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CurrentWeather value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CurrentWeather() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? count,  List<WeatherInfo>? data)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CurrentWeather() when $default != null:
+return $default(_that.count,_that.data);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? count,  List<WeatherInfo>? data)  $default,) {final _that = this;
+switch (_that) {
+case _CurrentWeather():
+return $default(_that.count,_that.data);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? count,  List<WeatherInfo>? data)?  $default,) {final _that = this;
+switch (_that) {
+case _CurrentWeather() when $default != null:
+return $default(_that.count,_that.data);case _:
+  return null;
+
+}
+}
+
+}
 
 /// @nodoc
 
@@ -441,6 +688,130 @@ $WeatherCopyWith<$Res>? get weather {
 }
 }
 
+
+/// Adds pattern-matching-related methods to [WeatherInfo].
+extension WeatherInfoPatterns on WeatherInfo {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _WeatherInfo value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _WeatherInfo() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _WeatherInfo value)  $default,){
+final _that = this;
+switch (_that) {
+case _WeatherInfo():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _WeatherInfo value)?  $default,){
+final _that = this;
+switch (_that) {
+case _WeatherInfo() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( num? ts,  DateTime? timestampLocal,  DateTime? timestampUtc,  String? datetime,  num? snow,  int? snowDepth,  num? precip,  num? temp,  num? dewpt,  num? maxTemp,  num? minTemp,  num? appMaxTemp,  num? appMinTemp,  int? rh,  int? clouds,  Weather? weather,  num? slp,  num? pres,  num? uv,  num? maxDhi,  num? vis,  num? pop,  num? moonPhase,  int? sunriseTs,  int? sunsetTs,  int? moonriseTs,  int? moonsetTs,  String? pod,  num? windSpd,  int? windDir,  String? windCdir,  String? windCdirFull,  double? appTemp,  int? aqi,  String? cityName,  String? countryCode,  double? dhi,  double? dni,  double? elevAngle,  double? ghi,  double? gust,  double? hAngle,  double? lat,  double? lon,  String? obTime,  double? solarRad,  List<String>? sources,  String? stateCode,  String? station,  String? sunrise,  String? sunset,  String? timezone)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _WeatherInfo() when $default != null:
+return $default(_that.ts,_that.timestampLocal,_that.timestampUtc,_that.datetime,_that.snow,_that.snowDepth,_that.precip,_that.temp,_that.dewpt,_that.maxTemp,_that.minTemp,_that.appMaxTemp,_that.appMinTemp,_that.rh,_that.clouds,_that.weather,_that.slp,_that.pres,_that.uv,_that.maxDhi,_that.vis,_that.pop,_that.moonPhase,_that.sunriseTs,_that.sunsetTs,_that.moonriseTs,_that.moonsetTs,_that.pod,_that.windSpd,_that.windDir,_that.windCdir,_that.windCdirFull,_that.appTemp,_that.aqi,_that.cityName,_that.countryCode,_that.dhi,_that.dni,_that.elevAngle,_that.ghi,_that.gust,_that.hAngle,_that.lat,_that.lon,_that.obTime,_that.solarRad,_that.sources,_that.stateCode,_that.station,_that.sunrise,_that.sunset,_that.timezone);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( num? ts,  DateTime? timestampLocal,  DateTime? timestampUtc,  String? datetime,  num? snow,  int? snowDepth,  num? precip,  num? temp,  num? dewpt,  num? maxTemp,  num? minTemp,  num? appMaxTemp,  num? appMinTemp,  int? rh,  int? clouds,  Weather? weather,  num? slp,  num? pres,  num? uv,  num? maxDhi,  num? vis,  num? pop,  num? moonPhase,  int? sunriseTs,  int? sunsetTs,  int? moonriseTs,  int? moonsetTs,  String? pod,  num? windSpd,  int? windDir,  String? windCdir,  String? windCdirFull,  double? appTemp,  int? aqi,  String? cityName,  String? countryCode,  double? dhi,  double? dni,  double? elevAngle,  double? ghi,  double? gust,  double? hAngle,  double? lat,  double? lon,  String? obTime,  double? solarRad,  List<String>? sources,  String? stateCode,  String? station,  String? sunrise,  String? sunset,  String? timezone)  $default,) {final _that = this;
+switch (_that) {
+case _WeatherInfo():
+return $default(_that.ts,_that.timestampLocal,_that.timestampUtc,_that.datetime,_that.snow,_that.snowDepth,_that.precip,_that.temp,_that.dewpt,_that.maxTemp,_that.minTemp,_that.appMaxTemp,_that.appMinTemp,_that.rh,_that.clouds,_that.weather,_that.slp,_that.pres,_that.uv,_that.maxDhi,_that.vis,_that.pop,_that.moonPhase,_that.sunriseTs,_that.sunsetTs,_that.moonriseTs,_that.moonsetTs,_that.pod,_that.windSpd,_that.windDir,_that.windCdir,_that.windCdirFull,_that.appTemp,_that.aqi,_that.cityName,_that.countryCode,_that.dhi,_that.dni,_that.elevAngle,_that.ghi,_that.gust,_that.hAngle,_that.lat,_that.lon,_that.obTime,_that.solarRad,_that.sources,_that.stateCode,_that.station,_that.sunrise,_that.sunset,_that.timezone);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( num? ts,  DateTime? timestampLocal,  DateTime? timestampUtc,  String? datetime,  num? snow,  int? snowDepth,  num? precip,  num? temp,  num? dewpt,  num? maxTemp,  num? minTemp,  num? appMaxTemp,  num? appMinTemp,  int? rh,  int? clouds,  Weather? weather,  num? slp,  num? pres,  num? uv,  num? maxDhi,  num? vis,  num? pop,  num? moonPhase,  int? sunriseTs,  int? sunsetTs,  int? moonriseTs,  int? moonsetTs,  String? pod,  num? windSpd,  int? windDir,  String? windCdir,  String? windCdirFull,  double? appTemp,  int? aqi,  String? cityName,  String? countryCode,  double? dhi,  double? dni,  double? elevAngle,  double? ghi,  double? gust,  double? hAngle,  double? lat,  double? lon,  String? obTime,  double? solarRad,  List<String>? sources,  String? stateCode,  String? station,  String? sunrise,  String? sunset,  String? timezone)?  $default,) {final _that = this;
+switch (_that) {
+case _WeatherInfo() when $default != null:
+return $default(_that.ts,_that.timestampLocal,_that.timestampUtc,_that.datetime,_that.snow,_that.snowDepth,_that.precip,_that.temp,_that.dewpt,_that.maxTemp,_that.minTemp,_that.appMaxTemp,_that.appMinTemp,_that.rh,_that.clouds,_that.weather,_that.slp,_that.pres,_that.uv,_that.maxDhi,_that.vis,_that.pop,_that.moonPhase,_that.sunriseTs,_that.sunsetTs,_that.moonriseTs,_that.moonsetTs,_that.pod,_that.windSpd,_that.windDir,_that.windCdir,_that.windCdirFull,_that.appTemp,_that.aqi,_that.cityName,_that.countryCode,_that.dhi,_that.dni,_that.elevAngle,_that.ghi,_that.gust,_that.hAngle,_that.lat,_that.lon,_that.obTime,_that.solarRad,_that.sources,_that.stateCode,_that.station,_that.sunrise,_that.sunset,_that.timezone);case _:
+  return null;
+
+}
+}
+
+}
 
 /// @nodoc
 
@@ -698,6 +1069,130 @@ as String?,
 
 }
 
+
+/// Adds pattern-matching-related methods to [Weather].
+extension WeatherPatterns on Weather {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Weather value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Weather() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Weather value)  $default,){
+final _that = this;
+switch (_that) {
+case _Weather():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Weather value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Weather() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? icon,  int? code,  String? description)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Weather() when $default != null:
+return $default(_that.icon,_that.code,_that.description);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? icon,  int? code,  String? description)  $default,) {final _that = this;
+switch (_that) {
+case _Weather():
+return $default(_that.icon,_that.code,_that.description);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? icon,  int? code,  String? description)?  $default,) {final _that = this;
+switch (_that) {
+case _Weather() when $default != null:
+return $default(_that.icon,_that.code,_that.description);case _:
+  return null;
+
+}
+}
+
+}
 
 /// @nodoc
 

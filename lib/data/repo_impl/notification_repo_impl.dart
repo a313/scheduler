@@ -13,7 +13,9 @@ class NotificationRepoImpl extends NotificationRepo {
   }
   void init() {
     _.initialize(
-        const InitializationSettings(iOS: DarwinInitializationSettings()));
+      settings:
+          const InitializationSettings(iOS: DarwinInitializationSettings()),
+    );
   }
 
   @override
@@ -23,7 +25,12 @@ class NotificationRepoImpl extends NotificationRepo {
 
   @override
   void show(String title, String desc) {
-    _.show(0, title, desc, const NotificationDetails());
+    _.show(
+      id: 0,
+      title: title,
+      body: desc,
+      notificationDetails: const NotificationDetails(),
+    );
   }
 
   @override
@@ -38,11 +45,11 @@ class NotificationRepoImpl extends NotificationRepo {
       ),
     );
     _.zonedSchedule(
-      id,
-      title,
-      desc,
-      TZDateTime.from(time.toUtc(), UTC),
-      detail,
+      id: id,
+      title: title,
+      body: desc,
+      scheduledDate: TZDateTime.from(time.toUtc(), UTC),
+      notificationDetails: detail,
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
     );
   }

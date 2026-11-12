@@ -124,7 +124,7 @@ class _EventItem extends StatelessWidget {
             height: double.infinity,
             decoration: BoxDecoration(
                 borderRadius: borRad02,
-                color: event.name.nameToColor().withOpacity(0.2)),
+                color: event.name.nameToColor().withValues(alpha: 0.2)),
             padding: const EdgeInsets.all(4),
             child: Text(
               event.name,

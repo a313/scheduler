@@ -15,6 +15,7 @@ const CURRENT_WEATHER = "_current_weather";
 const LAST_PERIODS = "_last_periods";
 const PERIODS_DURATION = "_periods_duration";
 const THEME = "_theme";
+const TRANSLATE_LANGUAGES = "_translate_languages";
 
 abstract class LocalDataRepo {
   void setPassIntro(bool value);
@@ -62,4 +63,8 @@ abstract class LocalDataRepo {
   Future<void> savedPeriodsDuration(int dur);
 
   int? getPeriodsDuration();
+
+  List<String>? getTranslateLanguages();
+
+  Future<void> savedTranslateLanguages(List<String> codes);
 }

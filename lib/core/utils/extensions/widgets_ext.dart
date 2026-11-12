@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 extension WidgetExt on Widget {
   ColoredBox coloredBox({Color? color}) {
     return ColoredBox(
-      color: color ?? Colors.red.withOpacity(0.5),
+      color: color ?? Colors.red.withValues(alpha: 0.5),
       child: this,
     );
   }

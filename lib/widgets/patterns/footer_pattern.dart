@@ -19,7 +19,7 @@ class FooterPattern extends StatelessWidget {
             16.0, 7.0, 16.0, max(12.0, context.viewPadding.bottom + 2.0)),
         decoration: BoxDecoration(color: context.neutral100, boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.08),
+            color: Colors.black.withValues(alpha: 0.08),
             blurRadius: 8,
             spreadRadius: 4,
           ),

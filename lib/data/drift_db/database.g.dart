@@ -898,11 +898,903 @@ class ScheduleTableCompanion extends UpdateCompanion<schedule_drift> {
   }
 }
 
+class $TranscriptTableTable extends TranscriptTable
+    with TableInfo<$TranscriptTableTable, transcript_drift> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TranscriptTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(maxTextLength: 255),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _durationMsMeta = const VerificationMeta(
+    'durationMs',
+  );
+  @override
+  late final GeneratedColumn<int> durationMs = GeneratedColumn<int>(
+    'duration_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _languageAMeta = const VerificationMeta(
+    'languageA',
+  );
+  @override
+  late final GeneratedColumn<String> languageA = GeneratedColumn<String>(
+    'language_a',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(maxTextLength: 16),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _languageBMeta = const VerificationMeta(
+    'languageB',
+  );
+  @override
+  late final GeneratedColumn<String> languageB = GeneratedColumn<String>(
+    'language_b',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(maxTextLength: 16),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    createdAt,
+    durationMs,
+    languageA,
+    languageB,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'transcript_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<transcript_drift> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('duration_ms')) {
+      context.handle(
+        _durationMsMeta,
+        durationMs.isAcceptableOrUnknown(data['duration_ms']!, _durationMsMeta),
+      );
+    }
+    if (data.containsKey('language_a')) {
+      context.handle(
+        _languageAMeta,
+        languageA.isAcceptableOrUnknown(data['language_a']!, _languageAMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_languageAMeta);
+    }
+    if (data.containsKey('language_b')) {
+      context.handle(
+        _languageBMeta,
+        languageB.isAcceptableOrUnknown(data['language_b']!, _languageBMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_languageBMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  transcript_drift map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return transcript_drift(
+      id:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}id'],
+          )!,
+      name:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}name'],
+          )!,
+      createdAt:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.dateTime,
+            data['${effectivePrefix}created_at'],
+          )!,
+      durationMs:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}duration_ms'],
+          )!,
+      languageA:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}language_a'],
+          )!,
+      languageB:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}language_b'],
+          )!,
+    );
+  }
+
+  @override
+  $TranscriptTableTable createAlias(String alias) {
+    return $TranscriptTableTable(attachedDatabase, alias);
+  }
+}
+
+class transcript_drift extends DataClass
+    implements Insertable<transcript_drift> {
+  final int id;
+  final String name;
+  final DateTime createdAt;
+  final int durationMs;
+  final String languageA;
+  final String languageB;
+  const transcript_drift({
+    required this.id,
+    required this.name,
+    required this.createdAt,
+    required this.durationMs,
+    required this.languageA,
+    required this.languageB,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['name'] = Variable<String>(name);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['duration_ms'] = Variable<int>(durationMs);
+    map['language_a'] = Variable<String>(languageA);
+    map['language_b'] = Variable<String>(languageB);
+    return map;
+  }
+
+  TranscriptTableCompanion toCompanion(bool nullToAbsent) {
+    return TranscriptTableCompanion(
+      id: Value(id),
+      name: Value(name),
+      createdAt: Value(createdAt),
+      durationMs: Value(durationMs),
+      languageA: Value(languageA),
+      languageB: Value(languageB),
+    );
+  }
+
+  factory transcript_drift.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return transcript_drift(
+      id: serializer.fromJson<int>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      durationMs: serializer.fromJson<int>(json['durationMs']),
+      languageA: serializer.fromJson<String>(json['languageA']),
+      languageB: serializer.fromJson<String>(json['languageB']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'name': serializer.toJson<String>(name),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'durationMs': serializer.toJson<int>(durationMs),
+      'languageA': serializer.toJson<String>(languageA),
+      'languageB': serializer.toJson<String>(languageB),
+    };
+  }
+
+  transcript_drift copyWith({
+    int? id,
+    String? name,
+    DateTime? createdAt,
+    int? durationMs,
+    String? languageA,
+    String? languageB,
+  }) => transcript_drift(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    createdAt: createdAt ?? this.createdAt,
+    durationMs: durationMs ?? this.durationMs,
+    languageA: languageA ?? this.languageA,
+    languageB: languageB ?? this.languageB,
+  );
+  transcript_drift copyWithCompanion(TranscriptTableCompanion data) {
+    return transcript_drift(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      durationMs:
+          data.durationMs.present ? data.durationMs.value : this.durationMs,
+      languageA: data.languageA.present ? data.languageA.value : this.languageA,
+      languageB: data.languageB.present ? data.languageB.value : this.languageB,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('transcript_drift(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('languageA: $languageA, ')
+          ..write('languageB: $languageB')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, name, createdAt, durationMs, languageA, languageB);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is transcript_drift &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.createdAt == this.createdAt &&
+          other.durationMs == this.durationMs &&
+          other.languageA == this.languageA &&
+          other.languageB == this.languageB);
+}
+
+class TranscriptTableCompanion extends UpdateCompanion<transcript_drift> {
+  final Value<int> id;
+  final Value<String> name;
+  final Value<DateTime> createdAt;
+  final Value<int> durationMs;
+  final Value<String> languageA;
+  final Value<String> languageB;
+  const TranscriptTableCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.durationMs = const Value.absent(),
+    this.languageA = const Value.absent(),
+    this.languageB = const Value.absent(),
+  });
+  TranscriptTableCompanion.insert({
+    this.id = const Value.absent(),
+    required String name,
+    required DateTime createdAt,
+    this.durationMs = const Value.absent(),
+    required String languageA,
+    required String languageB,
+  }) : name = Value(name),
+       createdAt = Value(createdAt),
+       languageA = Value(languageA),
+       languageB = Value(languageB);
+  static Insertable<transcript_drift> custom({
+    Expression<int>? id,
+    Expression<String>? name,
+    Expression<DateTime>? createdAt,
+    Expression<int>? durationMs,
+    Expression<String>? languageA,
+    Expression<String>? languageB,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (createdAt != null) 'created_at': createdAt,
+      if (durationMs != null) 'duration_ms': durationMs,
+      if (languageA != null) 'language_a': languageA,
+      if (languageB != null) 'language_b': languageB,
+    });
+  }
+
+  TranscriptTableCompanion copyWith({
+    Value<int>? id,
+    Value<String>? name,
+    Value<DateTime>? createdAt,
+    Value<int>? durationMs,
+    Value<String>? languageA,
+    Value<String>? languageB,
+  }) {
+    return TranscriptTableCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      createdAt: createdAt ?? this.createdAt,
+      durationMs: durationMs ?? this.durationMs,
+      languageA: languageA ?? this.languageA,
+      languageB: languageB ?? this.languageB,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (durationMs.present) {
+      map['duration_ms'] = Variable<int>(durationMs.value);
+    }
+    if (languageA.present) {
+      map['language_a'] = Variable<String>(languageA.value);
+    }
+    if (languageB.present) {
+      map['language_b'] = Variable<String>(languageB.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TranscriptTableCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('languageA: $languageA, ')
+          ..write('languageB: $languageB')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TranscriptLineTableTable extends TranscriptLineTable
+    with TableInfo<$TranscriptLineTableTable, transcript_line_drift> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TranscriptLineTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _transcriptIdMeta = const VerificationMeta(
+    'transcriptId',
+  );
+  @override
+  late final GeneratedColumn<int> transcriptId = GeneratedColumn<int>(
+    'transcript_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES transcript_table (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _speakerMeta = const VerificationMeta(
+    'speaker',
+  );
+  @override
+  late final GeneratedColumn<String> speaker = GeneratedColumn<String>(
+    'speaker',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _languageMeta = const VerificationMeta(
+    'language',
+  );
+  @override
+  late final GeneratedColumn<String> language = GeneratedColumn<String>(
+    'language',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _originalMeta = const VerificationMeta(
+    'original',
+  );
+  @override
+  late final GeneratedColumn<String> original = GeneratedColumn<String>(
+    'original',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _translationMeta = const VerificationMeta(
+    'translation',
+  );
+  @override
+  late final GeneratedColumn<String> translation = GeneratedColumn<String>(
+    'translation',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    transcriptId,
+    position,
+    speaker,
+    language,
+    original,
+    translation,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'transcript_line_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<transcript_line_drift> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('transcript_id')) {
+      context.handle(
+        _transcriptIdMeta,
+        transcriptId.isAcceptableOrUnknown(
+          data['transcript_id']!,
+          _transcriptIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_transcriptIdMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    if (data.containsKey('speaker')) {
+      context.handle(
+        _speakerMeta,
+        speaker.isAcceptableOrUnknown(data['speaker']!, _speakerMeta),
+      );
+    }
+    if (data.containsKey('language')) {
+      context.handle(
+        _languageMeta,
+        language.isAcceptableOrUnknown(data['language']!, _languageMeta),
+      );
+    }
+    if (data.containsKey('original')) {
+      context.handle(
+        _originalMeta,
+        original.isAcceptableOrUnknown(data['original']!, _originalMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_originalMeta);
+    }
+    if (data.containsKey('translation')) {
+      context.handle(
+        _translationMeta,
+        translation.isAcceptableOrUnknown(
+          data['translation']!,
+          _translationMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {transcriptId, position},
+  ];
+  @override
+  transcript_line_drift map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return transcript_line_drift(
+      id:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}id'],
+          )!,
+      transcriptId:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}transcript_id'],
+          )!,
+      position:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}position'],
+          )!,
+      speaker: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}speaker'],
+      ),
+      language: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}language'],
+      ),
+      original:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}original'],
+          )!,
+      translation:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}translation'],
+          )!,
+    );
+  }
+
+  @override
+  $TranscriptLineTableTable createAlias(String alias) {
+    return $TranscriptLineTableTable(attachedDatabase, alias);
+  }
+}
+
+class transcript_line_drift extends DataClass
+    implements Insertable<transcript_line_drift> {
+  final int id;
+  final int transcriptId;
+  final int position;
+  final String? speaker;
+  final String? language;
+  final String original;
+  final String translation;
+  const transcript_line_drift({
+    required this.id,
+    required this.transcriptId,
+    required this.position,
+    this.speaker,
+    this.language,
+    required this.original,
+    required this.translation,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['transcript_id'] = Variable<int>(transcriptId);
+    map['position'] = Variable<int>(position);
+    if (!nullToAbsent || speaker != null) {
+      map['speaker'] = Variable<String>(speaker);
+    }
+    if (!nullToAbsent || language != null) {
+      map['language'] = Variable<String>(language);
+    }
+    map['original'] = Variable<String>(original);
+    map['translation'] = Variable<String>(translation);
+    return map;
+  }
+
+  TranscriptLineTableCompanion toCompanion(bool nullToAbsent) {
+    return TranscriptLineTableCompanion(
+      id: Value(id),
+      transcriptId: Value(transcriptId),
+      position: Value(position),
+      speaker:
+          speaker == null && nullToAbsent
+              ? const Value.absent()
+              : Value(speaker),
+      language:
+          language == null && nullToAbsent
+              ? const Value.absent()
+              : Value(language),
+      original: Value(original),
+      translation: Value(translation),
+    );
+  }
+
+  factory transcript_line_drift.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return transcript_line_drift(
+      id: serializer.fromJson<int>(json['id']),
+      transcriptId: serializer.fromJson<int>(json['transcriptId']),
+      position: serializer.fromJson<int>(json['position']),
+      speaker: serializer.fromJson<String?>(json['speaker']),
+      language: serializer.fromJson<String?>(json['language']),
+      original: serializer.fromJson<String>(json['original']),
+      translation: serializer.fromJson<String>(json['translation']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'transcriptId': serializer.toJson<int>(transcriptId),
+      'position': serializer.toJson<int>(position),
+      'speaker': serializer.toJson<String?>(speaker),
+      'language': serializer.toJson<String?>(language),
+      'original': serializer.toJson<String>(original),
+      'translation': serializer.toJson<String>(translation),
+    };
+  }
+
+  transcript_line_drift copyWith({
+    int? id,
+    int? transcriptId,
+    int? position,
+    Value<String?> speaker = const Value.absent(),
+    Value<String?> language = const Value.absent(),
+    String? original,
+    String? translation,
+  }) => transcript_line_drift(
+    id: id ?? this.id,
+    transcriptId: transcriptId ?? this.transcriptId,
+    position: position ?? this.position,
+    speaker: speaker.present ? speaker.value : this.speaker,
+    language: language.present ? language.value : this.language,
+    original: original ?? this.original,
+    translation: translation ?? this.translation,
+  );
+  transcript_line_drift copyWithCompanion(TranscriptLineTableCompanion data) {
+    return transcript_line_drift(
+      id: data.id.present ? data.id.value : this.id,
+      transcriptId:
+          data.transcriptId.present
+              ? data.transcriptId.value
+              : this.transcriptId,
+      position: data.position.present ? data.position.value : this.position,
+      speaker: data.speaker.present ? data.speaker.value : this.speaker,
+      language: data.language.present ? data.language.value : this.language,
+      original: data.original.present ? data.original.value : this.original,
+      translation:
+          data.translation.present ? data.translation.value : this.translation,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('transcript_line_drift(')
+          ..write('id: $id, ')
+          ..write('transcriptId: $transcriptId, ')
+          ..write('position: $position, ')
+          ..write('speaker: $speaker, ')
+          ..write('language: $language, ')
+          ..write('original: $original, ')
+          ..write('translation: $translation')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    transcriptId,
+    position,
+    speaker,
+    language,
+    original,
+    translation,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is transcript_line_drift &&
+          other.id == this.id &&
+          other.transcriptId == this.transcriptId &&
+          other.position == this.position &&
+          other.speaker == this.speaker &&
+          other.language == this.language &&
+          other.original == this.original &&
+          other.translation == this.translation);
+}
+
+class TranscriptLineTableCompanion
+    extends UpdateCompanion<transcript_line_drift> {
+  final Value<int> id;
+  final Value<int> transcriptId;
+  final Value<int> position;
+  final Value<String?> speaker;
+  final Value<String?> language;
+  final Value<String> original;
+  final Value<String> translation;
+  const TranscriptLineTableCompanion({
+    this.id = const Value.absent(),
+    this.transcriptId = const Value.absent(),
+    this.position = const Value.absent(),
+    this.speaker = const Value.absent(),
+    this.language = const Value.absent(),
+    this.original = const Value.absent(),
+    this.translation = const Value.absent(),
+  });
+  TranscriptLineTableCompanion.insert({
+    this.id = const Value.absent(),
+    required int transcriptId,
+    required int position,
+    this.speaker = const Value.absent(),
+    this.language = const Value.absent(),
+    required String original,
+    this.translation = const Value.absent(),
+  }) : transcriptId = Value(transcriptId),
+       position = Value(position),
+       original = Value(original);
+  static Insertable<transcript_line_drift> custom({
+    Expression<int>? id,
+    Expression<int>? transcriptId,
+    Expression<int>? position,
+    Expression<String>? speaker,
+    Expression<String>? language,
+    Expression<String>? original,
+    Expression<String>? translation,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (transcriptId != null) 'transcript_id': transcriptId,
+      if (position != null) 'position': position,
+      if (speaker != null) 'speaker': speaker,
+      if (language != null) 'language': language,
+      if (original != null) 'original': original,
+      if (translation != null) 'translation': translation,
+    });
+  }
+
+  TranscriptLineTableCompanion copyWith({
+    Value<int>? id,
+    Value<int>? transcriptId,
+    Value<int>? position,
+    Value<String?>? speaker,
+    Value<String?>? language,
+    Value<String>? original,
+    Value<String>? translation,
+  }) {
+    return TranscriptLineTableCompanion(
+      id: id ?? this.id,
+      transcriptId: transcriptId ?? this.transcriptId,
+      position: position ?? this.position,
+      speaker: speaker ?? this.speaker,
+      language: language ?? this.language,
+      original: original ?? this.original,
+      translation: translation ?? this.translation,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (transcriptId.present) {
+      map['transcript_id'] = Variable<int>(transcriptId.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (speaker.present) {
+      map['speaker'] = Variable<String>(speaker.value);
+    }
+    if (language.present) {
+      map['language'] = Variable<String>(language.value);
+    }
+    if (original.present) {
+      map['original'] = Variable<String>(original.value);
+    }
+    if (translation.present) {
+      map['translation'] = Variable<String>(translation.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TranscriptLineTableCompanion(')
+          ..write('id: $id, ')
+          ..write('transcriptId: $transcriptId, ')
+          ..write('position: $position, ')
+          ..write('speaker: $speaker, ')
+          ..write('language: $language, ')
+          ..write('original: $original, ')
+          ..write('translation: $translation')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $ReminderTableTable reminderTable = $ReminderTableTable(this);
   late final $ScheduleTableTable scheduleTable = $ScheduleTableTable(this);
+  late final $TranscriptTableTable transcriptTable = $TranscriptTableTable(
+    this,
+  );
+  late final $TranscriptLineTableTable transcriptLineTable =
+      $TranscriptLineTableTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -910,7 +1802,19 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     reminderTable,
     scheduleTable,
+    transcriptTable,
+    transcriptLineTable,
   ];
+  @override
+  StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'transcript_table',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('transcript_line_table', kind: UpdateKind.delete)],
+    ),
+  ]);
 }
 
 typedef $$ReminderTableTableCreateCompanionBuilder =
@@ -1403,6 +2307,726 @@ typedef $$ScheduleTableTableProcessedTableManager =
       schedule_drift,
       PrefetchHooks Function()
     >;
+typedef $$TranscriptTableTableCreateCompanionBuilder =
+    TranscriptTableCompanion Function({
+      Value<int> id,
+      required String name,
+      required DateTime createdAt,
+      Value<int> durationMs,
+      required String languageA,
+      required String languageB,
+    });
+typedef $$TranscriptTableTableUpdateCompanionBuilder =
+    TranscriptTableCompanion Function({
+      Value<int> id,
+      Value<String> name,
+      Value<DateTime> createdAt,
+      Value<int> durationMs,
+      Value<String> languageA,
+      Value<String> languageB,
+    });
+
+final class $$TranscriptTableTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $TranscriptTableTable, transcript_drift> {
+  $$TranscriptTableTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static MultiTypedResultKey<
+    $TranscriptLineTableTable,
+    List<transcript_line_drift>
+  >
+  _transcriptLineTableRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.transcriptLineTable,
+        aliasName: 'transcript_table__id__transcript_line_table__transcript_id',
+      );
+
+  $$TranscriptLineTableTableProcessedTableManager get transcriptLineTableRefs {
+    final manager = $$TranscriptLineTableTableTableManager(
+      $_db,
+      $_db.transcriptLineTable,
+    ).filter((f) => f.transcriptId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _transcriptLineTableRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$TranscriptTableTableFilterComposer
+    extends Composer<_$AppDatabase, $TranscriptTableTable> {
+  $$TranscriptTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get languageA => $composableBuilder(
+    column: $table.languageA,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get languageB => $composableBuilder(
+    column: $table.languageB,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> transcriptLineTableRefs(
+    Expression<bool> Function($$TranscriptLineTableTableFilterComposer f) f,
+  ) {
+    final $$TranscriptLineTableTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.transcriptLineTable,
+      getReferencedColumn: (t) => t.transcriptId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TranscriptLineTableTableFilterComposer(
+            $db: $db,
+            $table: $db.transcriptLineTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$TranscriptTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $TranscriptTableTable> {
+  $$TranscriptTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get languageA => $composableBuilder(
+    column: $table.languageA,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get languageB => $composableBuilder(
+    column: $table.languageB,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TranscriptTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TranscriptTableTable> {
+  $$TranscriptTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get languageA =>
+      $composableBuilder(column: $table.languageA, builder: (column) => column);
+
+  GeneratedColumn<String> get languageB =>
+      $composableBuilder(column: $table.languageB, builder: (column) => column);
+
+  Expression<T> transcriptLineTableRefs<T extends Object>(
+    Expression<T> Function($$TranscriptLineTableTableAnnotationComposer a) f,
+  ) {
+    final $$TranscriptLineTableTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.transcriptLineTable,
+          getReferencedColumn: (t) => t.transcriptId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$TranscriptLineTableTableAnnotationComposer(
+                $db: $db,
+                $table: $db.transcriptLineTable,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$TranscriptTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TranscriptTableTable,
+          transcript_drift,
+          $$TranscriptTableTableFilterComposer,
+          $$TranscriptTableTableOrderingComposer,
+          $$TranscriptTableTableAnnotationComposer,
+          $$TranscriptTableTableCreateCompanionBuilder,
+          $$TranscriptTableTableUpdateCompanionBuilder,
+          (transcript_drift, $$TranscriptTableTableReferences),
+          transcript_drift,
+          PrefetchHooks Function({bool transcriptLineTableRefs})
+        > {
+  $$TranscriptTableTableTableManager(
+    _$AppDatabase db,
+    $TranscriptTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer:
+              () =>
+                  $$TranscriptTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer:
+              () => $$TranscriptTableTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer:
+              () => $$TranscriptTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> durationMs = const Value.absent(),
+                Value<String> languageA = const Value.absent(),
+                Value<String> languageB = const Value.absent(),
+              }) => TranscriptTableCompanion(
+                id: id,
+                name: name,
+                createdAt: createdAt,
+                durationMs: durationMs,
+                languageA: languageA,
+                languageB: languageB,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String name,
+                required DateTime createdAt,
+                Value<int> durationMs = const Value.absent(),
+                required String languageA,
+                required String languageB,
+              }) => TranscriptTableCompanion.insert(
+                id: id,
+                name: name,
+                createdAt: createdAt,
+                durationMs: durationMs,
+                languageA: languageA,
+                languageB: languageB,
+              ),
+          withReferenceMapper:
+              (p0) =>
+                  p0
+                      .map(
+                        (e) => (
+                          e.readTable(table),
+                          $$TranscriptTableTableReferences(db, table, e),
+                        ),
+                      )
+                      .toList(),
+          prefetchHooksCallback: ({transcriptLineTableRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (transcriptLineTableRefs) db.transcriptLineTable,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (transcriptLineTableRefs)
+                    await $_getPrefetchedData<
+                      transcript_drift,
+                      $TranscriptTableTable,
+                      transcript_line_drift
+                    >(
+                      currentTable: table,
+                      referencedTable: $$TranscriptTableTableReferences
+                          ._transcriptLineTableRefsTable(db),
+                      managerFromTypedResult:
+                          (p0) =>
+                              $$TranscriptTableTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).transcriptLineTableRefs,
+                      referencedItemsForCurrentItem:
+                          (item, referencedItems) => referencedItems.where(
+                            (e) => e.transcriptId == item.id,
+                          ),
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$TranscriptTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TranscriptTableTable,
+      transcript_drift,
+      $$TranscriptTableTableFilterComposer,
+      $$TranscriptTableTableOrderingComposer,
+      $$TranscriptTableTableAnnotationComposer,
+      $$TranscriptTableTableCreateCompanionBuilder,
+      $$TranscriptTableTableUpdateCompanionBuilder,
+      (transcript_drift, $$TranscriptTableTableReferences),
+      transcript_drift,
+      PrefetchHooks Function({bool transcriptLineTableRefs})
+    >;
+typedef $$TranscriptLineTableTableCreateCompanionBuilder =
+    TranscriptLineTableCompanion Function({
+      Value<int> id,
+      required int transcriptId,
+      required int position,
+      Value<String?> speaker,
+      Value<String?> language,
+      required String original,
+      Value<String> translation,
+    });
+typedef $$TranscriptLineTableTableUpdateCompanionBuilder =
+    TranscriptLineTableCompanion Function({
+      Value<int> id,
+      Value<int> transcriptId,
+      Value<int> position,
+      Value<String?> speaker,
+      Value<String?> language,
+      Value<String> original,
+      Value<String> translation,
+    });
+
+final class $$TranscriptLineTableTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $TranscriptLineTableTable,
+          transcript_line_drift
+        > {
+  $$TranscriptLineTableTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $TranscriptTableTable _transcriptIdTable(_$AppDatabase db) =>
+      db.transcriptTable.createAlias(
+        'transcript_line_table__transcript_id__transcript_table__id',
+      );
+
+  $$TranscriptTableTableProcessedTableManager get transcriptId {
+    final $_column = $_itemColumn<int>('transcript_id')!;
+
+    final manager = $$TranscriptTableTableTableManager(
+      $_db,
+      $_db.transcriptTable,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_transcriptIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$TranscriptLineTableTableFilterComposer
+    extends Composer<_$AppDatabase, $TranscriptLineTableTable> {
+  $$TranscriptLineTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get speaker => $composableBuilder(
+    column: $table.speaker,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get language => $composableBuilder(
+    column: $table.language,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get original => $composableBuilder(
+    column: $table.original,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get translation => $composableBuilder(
+    column: $table.translation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$TranscriptTableTableFilterComposer get transcriptId {
+    final $$TranscriptTableTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.transcriptId,
+      referencedTable: $db.transcriptTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TranscriptTableTableFilterComposer(
+            $db: $db,
+            $table: $db.transcriptTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TranscriptLineTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $TranscriptLineTableTable> {
+  $$TranscriptLineTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get speaker => $composableBuilder(
+    column: $table.speaker,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get language => $composableBuilder(
+    column: $table.language,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get original => $composableBuilder(
+    column: $table.original,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get translation => $composableBuilder(
+    column: $table.translation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$TranscriptTableTableOrderingComposer get transcriptId {
+    final $$TranscriptTableTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.transcriptId,
+      referencedTable: $db.transcriptTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TranscriptTableTableOrderingComposer(
+            $db: $db,
+            $table: $db.transcriptTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TranscriptLineTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TranscriptLineTableTable> {
+  $$TranscriptLineTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumn<String> get speaker =>
+      $composableBuilder(column: $table.speaker, builder: (column) => column);
+
+  GeneratedColumn<String> get language =>
+      $composableBuilder(column: $table.language, builder: (column) => column);
+
+  GeneratedColumn<String> get original =>
+      $composableBuilder(column: $table.original, builder: (column) => column);
+
+  GeneratedColumn<String> get translation => $composableBuilder(
+    column: $table.translation,
+    builder: (column) => column,
+  );
+
+  $$TranscriptTableTableAnnotationComposer get transcriptId {
+    final $$TranscriptTableTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.transcriptId,
+      referencedTable: $db.transcriptTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TranscriptTableTableAnnotationComposer(
+            $db: $db,
+            $table: $db.transcriptTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TranscriptLineTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TranscriptLineTableTable,
+          transcript_line_drift,
+          $$TranscriptLineTableTableFilterComposer,
+          $$TranscriptLineTableTableOrderingComposer,
+          $$TranscriptLineTableTableAnnotationComposer,
+          $$TranscriptLineTableTableCreateCompanionBuilder,
+          $$TranscriptLineTableTableUpdateCompanionBuilder,
+          (transcript_line_drift, $$TranscriptLineTableTableReferences),
+          transcript_line_drift,
+          PrefetchHooks Function({bool transcriptId})
+        > {
+  $$TranscriptLineTableTableTableManager(
+    _$AppDatabase db,
+    $TranscriptLineTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer:
+              () => $$TranscriptLineTableTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer:
+              () => $$TranscriptLineTableTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer:
+              () => $$TranscriptLineTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> transcriptId = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<String?> speaker = const Value.absent(),
+                Value<String?> language = const Value.absent(),
+                Value<String> original = const Value.absent(),
+                Value<String> translation = const Value.absent(),
+              }) => TranscriptLineTableCompanion(
+                id: id,
+                transcriptId: transcriptId,
+                position: position,
+                speaker: speaker,
+                language: language,
+                original: original,
+                translation: translation,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int transcriptId,
+                required int position,
+                Value<String?> speaker = const Value.absent(),
+                Value<String?> language = const Value.absent(),
+                required String original,
+                Value<String> translation = const Value.absent(),
+              }) => TranscriptLineTableCompanion.insert(
+                id: id,
+                transcriptId: transcriptId,
+                position: position,
+                speaker: speaker,
+                language: language,
+                original: original,
+                translation: translation,
+              ),
+          withReferenceMapper:
+              (p0) =>
+                  p0
+                      .map(
+                        (e) => (
+                          e.readTable(table),
+                          $$TranscriptLineTableTableReferences(db, table, e),
+                        ),
+                      )
+                      .toList(),
+          prefetchHooksCallback: ({transcriptId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                T extends TableManagerState<
+                  dynamic,
+                  dynamic,
+                  dynamic,
+                  dynamic,
+                  dynamic,
+                  dynamic,
+                  dynamic,
+                  dynamic,
+                  dynamic,
+                  dynamic,
+                  dynamic
+                >
+              >(state) {
+                if (transcriptId) {
+                  state =
+                      state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.transcriptId,
+                            referencedTable:
+                                $$TranscriptLineTableTableReferences
+                                    ._transcriptIdTable(db),
+                            referencedColumn:
+                                $$TranscriptLineTableTableReferences
+                                    ._transcriptIdTable(db)
+                                    .id,
+                          )
+                          as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$TranscriptLineTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TranscriptLineTableTable,
+      transcript_line_drift,
+      $$TranscriptLineTableTableFilterComposer,
+      $$TranscriptLineTableTableOrderingComposer,
+      $$TranscriptLineTableTableAnnotationComposer,
+      $$TranscriptLineTableTableCreateCompanionBuilder,
+      $$TranscriptLineTableTableUpdateCompanionBuilder,
+      (transcript_line_drift, $$TranscriptLineTableTableReferences),
+      transcript_line_drift,
+      PrefetchHooks Function({bool transcriptId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1411,4 +3035,8 @@ class $AppDatabaseManager {
       $$ReminderTableTableTableManager(_db, _db.reminderTable);
   $$ScheduleTableTableTableManager get scheduleTable =>
       $$ScheduleTableTableTableManager(_db, _db.scheduleTable);
+  $$TranscriptTableTableTableManager get transcriptTable =>
+      $$TranscriptTableTableTableManager(_db, _db.transcriptTable);
+  $$TranscriptLineTableTableTableManager get transcriptLineTable =>
+      $$TranscriptLineTableTableTableManager(_db, _db.transcriptLineTable);
 }

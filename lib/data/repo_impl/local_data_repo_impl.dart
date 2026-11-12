@@ -165,4 +165,16 @@ class LocalDataImpl extends LocalDataRepo {
   Future<void> savedPeriodsDuration(int dur) {
     return _.write(PERIODS_DURATION, dur);
   }
+
+  @override
+  List<String>? getTranslateLanguages() {
+    final t = _.read(TRANSLATE_LANGUAGES);
+    if (t == null) return null;
+    return List<String>.from(t);
+  }
+
+  @override
+  Future<void> savedTranslateLanguages(List<String> codes) {
+    return _.write(TRANSLATE_LANGUAGES, codes);
+  }
 }

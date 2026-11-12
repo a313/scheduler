@@ -4,6 +4,29 @@ def root_path
 	Dir.pwd.sub(/.*\Kfastlane/, '').sub(/.*\Kandroid/, '').sub(/.*\Kios/, '').sub(/.*\K\/\//, '')
 end
 
+
+# Soniox API key for live translation.
+# Read from the SONIOX_API_KEY env var, or from soniox.md (git-ignored),
+# whose content is: `soniox key = <key>`.
+def soniox_key
+	env = ENV["SONIOX_API_KEY"].to_s.strip
+	return env unless env.empty?
+	path = File.expand_path("../soniox.md", __dir__)
+	return "" unless File.exist?(path)
+	line = File.readlines(path).find { |l| l =~ /soniox\s*key\s*=/i }
+	line ? line.split("=", 2)[1].strip : ""
+end
+
+# Compile-time env passed to flutter build.
+def dart_defines
+	key = soniox_key
+	if key.empty?
+		UI.important("SONIOX_API_KEY not found: live translation will be disabled.")
+		return ""
+	end
+	"--dart-define=SONIOX_API_KEY=#{key}"
+end
+
 # Lanes
 private_lane :fetch_dependencies do
 	sh("#{PREFIX} pub get")
@@ -20,17 +43,18 @@ end
 lane :build_ipa do |options|
 	build_env = (options[:env] ? options[:env] : "dev")
 	method = (options[:method] ? options[:method]: "ad-hoc")
-	sh("#{PREFIX} build ipa -t lib/main.dart --release --export-method=enterprise")
+	# log: false so the API key is not printed.
+	sh("#{PREFIX} build ipa -t lib/main.dart --release --export-method=enterprise #{dart_defines}", log: false)
 end
 
 lane :build_apk do |options|
 	build_env = (options[:env] ? options[:env] : "dev")
-	sh("#{PREFIX} build apk -t lib/main.dart")
+	sh("#{PREFIX} build apk -t lib/main.dart #{dart_defines}", log: false)
 end
 
 lane :build_app_bundle do |options|
 	build_env = (options[:env] ? options[:env] : "dev")
-	sh("#{PREFIX} build appbundle --flavor #{build_env} -t lib/main_#{build_env}.dart")
+	sh("#{PREFIX} build appbundle --flavor #{build_env} -t lib/main_#{build_env}.dart #{dart_defines}", log: false)
 end
 
 lane :upload_firebase_distribution do |options|

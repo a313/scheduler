@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:aio/domain/repo_abs/local_data_repo_abs.dart';
 
 import '../entities/feature.dart';
+import '../entities/translate_language.dart';
 
 class LocalUseCases {
   final LocalDataRepo _;
@@ -78,5 +79,18 @@ class LocalUseCases {
 
   int? getPeriodsDuration() {
     return _.getPeriodsDuration();
+  }
+
+  /// Language pair for live translation. Defaults to VI - KO.
+  List<String> getTranslateLanguages() {
+    final codes = _.getTranslateLanguages();
+    if (codes == null || codes.length != 2) {
+      return [TranslateLanguage.defaultA, TranslateLanguage.defaultB];
+    }
+    return codes;
+  }
+
+  Future<void> savedTranslateLanguages(String a, String b) {
+    return _.savedTranslateLanguages([a, b]);
   }
 }

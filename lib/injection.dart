@@ -7,12 +7,14 @@ import 'package:aio/data/repo_impl/notification_repo_impl.dart';
 import 'package:aio/data/repo_impl/reminder_repo_impl.dart';
 import 'package:aio/data/repo_impl/schedule_repo_impl.dart';
 import 'package:aio/data/repo_impl/student_repo_impl.dart';
+import 'package:aio/data/repo_impl/transcript_repo_impl.dart';
 import 'package:aio/data/sqlite_db/class_room_db.dart';
 import 'package:aio/data/sqlite_db/db_helper.dart';
 import 'package:aio/data/sqlite_db/event_db.dart';
 import 'package:aio/data/sqlite_db/reminder_db.dart';
 import 'package:aio/data/sqlite_db/schedule_db.dart';
 import 'package:aio/data/sqlite_db/student_db.dart';
+import 'package:aio/domain/repo_abs/transcript_repo_abs.dart';
 import 'package:aio/domain/usecases/class_room_usecases.dart';
 import 'package:aio/domain/usecases/event_usecases.dart';
 import 'package:aio/domain/usecases/local_usecase.dart';
@@ -28,7 +30,8 @@ class DependencyInjection {
   static Future<void> injection() async {
     Get.put(Global());
     Get.put(LocalUseCases(LocalDataImpl(GetStorage())));
-    Get.put(AppDatabase(), permanent: true);
+    final driftDb = Get.put(AppDatabase(), permanent: true);
+    Get.put<TranscriptRepo>(TranscriptRepoImpl(driftDb), permanent: true);
     if (isMobile) {
       // if (!Get.find<LocalUseCases>().didPassIntro()) {
       //   await DbHelper().replaceDatabase();

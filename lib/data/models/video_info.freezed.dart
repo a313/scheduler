@@ -1,6 +1,5 @@
-// dart format width=80
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -78,6 +77,130 @@ as String?,
 
 }
 
+
+/// Adds pattern-matching-related methods to [VideoInfo].
+extension VideoInfoPatterns on VideoInfo {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _VideoInfo value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _VideoInfo() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _VideoInfo value)  $default,){
+final _that = this;
+switch (_that) {
+case _VideoInfo():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _VideoInfo value)?  $default,){
+final _that = this;
+switch (_that) {
+case _VideoInfo() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? creator,  List<Mp3>? mp4,  List<Mp3>? mp3,  String? error)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _VideoInfo() when $default != null:
+return $default(_that.creator,_that.mp4,_that.mp3,_that.error);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? creator,  List<Mp3>? mp4,  List<Mp3>? mp3,  String? error)  $default,) {final _that = this;
+switch (_that) {
+case _VideoInfo():
+return $default(_that.creator,_that.mp4,_that.mp3,_that.error);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? creator,  List<Mp3>? mp4,  List<Mp3>? mp3,  String? error)?  $default,) {final _that = this;
+switch (_that) {
+case _VideoInfo() when $default != null:
+return $default(_that.creator,_that.mp4,_that.mp3,_that.error);case _:
+  return null;
+
+}
+}
+
+}
 
 /// @nodoc
 @JsonSerializable()
@@ -294,6 +417,130 @@ $ColorInfoCopyWith<$Res>? get colorInfo {
 }
 }
 
+
+/// Adds pattern-matching-related methods to [Mp3].
+extension Mp3Patterns on Mp3 {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Mp3 value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Mp3() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Mp3 value)  $default,){
+final _that = this;
+switch (_that) {
+case _Mp3():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Mp3 value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Mp3() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String mimeType,  String? qualityLabel,  int bitrate,  int? audioBitrate,  int itag,  Range initRange,  Range indexRange,  String lastModified,  String contentLength,  String quality,  ProjectionType projectionType,  int averageBitrate,  String? audioQuality,  String approxDurationMs,  String? audioSampleRate,  int? audioChannels,  double? loudnessDb,  String url,  bool hasVideo,  bool hasAudio,  Container container,  String codecs,  String? videoCodec,  String? audioCodec,  bool isLive,  bool isHls,  bool isDashMpd,  bool? highReplication,  int? width,  int? height,  int? fps,  ColorInfo? colorInfo)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Mp3() when $default != null:
+return $default(_that.mimeType,_that.qualityLabel,_that.bitrate,_that.audioBitrate,_that.itag,_that.initRange,_that.indexRange,_that.lastModified,_that.contentLength,_that.quality,_that.projectionType,_that.averageBitrate,_that.audioQuality,_that.approxDurationMs,_that.audioSampleRate,_that.audioChannels,_that.loudnessDb,_that.url,_that.hasVideo,_that.hasAudio,_that.container,_that.codecs,_that.videoCodec,_that.audioCodec,_that.isLive,_that.isHls,_that.isDashMpd,_that.highReplication,_that.width,_that.height,_that.fps,_that.colorInfo);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String mimeType,  String? qualityLabel,  int bitrate,  int? audioBitrate,  int itag,  Range initRange,  Range indexRange,  String lastModified,  String contentLength,  String quality,  ProjectionType projectionType,  int averageBitrate,  String? audioQuality,  String approxDurationMs,  String? audioSampleRate,  int? audioChannels,  double? loudnessDb,  String url,  bool hasVideo,  bool hasAudio,  Container container,  String codecs,  String? videoCodec,  String? audioCodec,  bool isLive,  bool isHls,  bool isDashMpd,  bool? highReplication,  int? width,  int? height,  int? fps,  ColorInfo? colorInfo)  $default,) {final _that = this;
+switch (_that) {
+case _Mp3():
+return $default(_that.mimeType,_that.qualityLabel,_that.bitrate,_that.audioBitrate,_that.itag,_that.initRange,_that.indexRange,_that.lastModified,_that.contentLength,_that.quality,_that.projectionType,_that.averageBitrate,_that.audioQuality,_that.approxDurationMs,_that.audioSampleRate,_that.audioChannels,_that.loudnessDb,_that.url,_that.hasVideo,_that.hasAudio,_that.container,_that.codecs,_that.videoCodec,_that.audioCodec,_that.isLive,_that.isHls,_that.isDashMpd,_that.highReplication,_that.width,_that.height,_that.fps,_that.colorInfo);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String mimeType,  String? qualityLabel,  int bitrate,  int? audioBitrate,  int itag,  Range initRange,  Range indexRange,  String lastModified,  String contentLength,  String quality,  ProjectionType projectionType,  int averageBitrate,  String? audioQuality,  String approxDurationMs,  String? audioSampleRate,  int? audioChannels,  double? loudnessDb,  String url,  bool hasVideo,  bool hasAudio,  Container container,  String codecs,  String? videoCodec,  String? audioCodec,  bool isLive,  bool isHls,  bool isDashMpd,  bool? highReplication,  int? width,  int? height,  int? fps,  ColorInfo? colorInfo)?  $default,) {final _that = this;
+switch (_that) {
+case _Mp3() when $default != null:
+return $default(_that.mimeType,_that.qualityLabel,_that.bitrate,_that.audioBitrate,_that.itag,_that.initRange,_that.indexRange,_that.lastModified,_that.contentLength,_that.quality,_that.projectionType,_that.averageBitrate,_that.audioQuality,_that.approxDurationMs,_that.audioSampleRate,_that.audioChannels,_that.loudnessDb,_that.url,_that.hasVideo,_that.hasAudio,_that.container,_that.codecs,_that.videoCodec,_that.audioCodec,_that.isLive,_that.isHls,_that.isDashMpd,_that.highReplication,_that.width,_that.height,_that.fps,_that.colorInfo);case _:
+  return null;
+
+}
+}
+
+}
 
 /// @nodoc
 @JsonSerializable()
@@ -522,6 +769,130 @@ as MatrixCoefficients,
 }
 
 
+/// Adds pattern-matching-related methods to [ColorInfo].
+extension ColorInfoPatterns on ColorInfo {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ColorInfo value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ColorInfo() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ColorInfo value)  $default,){
+final _that = this;
+switch (_that) {
+case _ColorInfo():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ColorInfo value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ColorInfo() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Primaries primaries,  TransferCharacteristics transferCharacteristics,  MatrixCoefficients matrixCoefficients)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ColorInfo() when $default != null:
+return $default(_that.primaries,_that.transferCharacteristics,_that.matrixCoefficients);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Primaries primaries,  TransferCharacteristics transferCharacteristics,  MatrixCoefficients matrixCoefficients)  $default,) {final _that = this;
+switch (_that) {
+case _ColorInfo():
+return $default(_that.primaries,_that.transferCharacteristics,_that.matrixCoefficients);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Primaries primaries,  TransferCharacteristics transferCharacteristics,  MatrixCoefficients matrixCoefficients)?  $default,) {final _that = this;
+switch (_that) {
+case _ColorInfo() when $default != null:
+return $default(_that.primaries,_that.transferCharacteristics,_that.matrixCoefficients);case _:
+  return null;
+
+}
+}
+
+}
+
 /// @nodoc
 @JsonSerializable()
 
@@ -659,6 +1030,130 @@ as String,
 
 }
 
+
+/// Adds pattern-matching-related methods to [Range].
+extension RangePatterns on Range {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Range value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Range() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Range value)  $default,){
+final _that = this;
+switch (_that) {
+case _Range():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Range value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Range() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String start,  String end)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Range() when $default != null:
+return $default(_that.start,_that.end);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String start,  String end)  $default,) {final _that = this;
+switch (_that) {
+case _Range():
+return $default(_that.start,_that.end);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String start,  String end)?  $default,) {final _that = this;
+switch (_that) {
+case _Range() when $default != null:
+return $default(_that.start,_that.end);case _:
+  return null;
+
+}
+}
+
+}
 
 /// @nodoc
 @JsonSerializable()

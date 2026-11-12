@@ -15,7 +15,7 @@ class AppTheme {
     highlightColor: Colors.transparent,
     splashColor: Colors.transparent,
     hoverColor: Colors.transparent,
-    disabledColor: AppLightColors.neutral1100.withOpacity(0.24),
+    disabledColor: AppLightColors.neutral1100.withValues(alpha: 0.24),
     cardColor: AppLightColors.neutral100,
     secondaryHeaderColor: AppLightColors.primaryLight,
     hintColor: AppLightColors.primaryDark,
@@ -28,7 +28,7 @@ class AppTheme {
     ),
 
     appBarTheme: const AppBarTheme().copyWith(
-        color: AppLightColors.primaryDark,
+        backgroundColor: AppLightColors.primaryDark,
         centerTitle: true,
         iconTheme: const IconThemeData(color: AppLightColors.neutral100),
         actionsIconTheme:

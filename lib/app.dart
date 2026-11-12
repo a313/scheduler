@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
@@ -7,6 +8,7 @@ import 'package:aio/lang/languages.dart';
 import 'package:aio/routes/pages.dart';
 import 'package:aio/routes/routes.dart';
 import 'package:aio/theme/app_theme.dart';
+import 'package:flutter/material.dart';
 
 class MainApp extends StatefulWidget {
   const MainApp({super.key});
