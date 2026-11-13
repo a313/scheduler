@@ -10,8 +10,15 @@ class TranscriptTable extends Table {
   TextColumn get name => text().withLength(max: 255)();
   DateTimeColumn get createdAt => dateTime()();
   IntColumn get durationMs => integer().withDefault(const Constant(0))();
+  /// Legacy (v2): the two-way pair. Still filled with the first 2 languages.
   TextColumn get languageA => text().withLength(max: 16)();
   TextColumn get languageB => text().withLength(max: 16)();
+
+  /// `TranslateMode.value`. v2 rows were all two-way.
+  TextColumn get mode => text().withDefault(const Constant('two_way'))();
+
+  /// Comma-separated language codes, see `TranslateConfig.languages`.
+  TextColumn get languages => text().withDefault(const Constant(''))();
 }
 
 /// One sentence of a transcript, in spoken order ([position]).

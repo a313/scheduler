@@ -1,4 +1,5 @@
 import 'transcript_bubble.dart';
+import 'translate_language.dart';
 
 /// One sentence of a saved transcript.
 class TranscriptLine {
@@ -45,8 +46,7 @@ class TranscriptRecord {
 
   /// Total recording time.
   final Duration duration;
-  final String languageA;
-  final String languageB;
+  final TranslateConfig config;
   final List<TranscriptLine> lines;
 
   const TranscriptRecord({
@@ -54,8 +54,7 @@ class TranscriptRecord {
     required this.name,
     required this.createdAt,
     required this.duration,
-    required this.languageA,
-    required this.languageB,
+    required this.config,
     this.lines = const [],
   });
 }

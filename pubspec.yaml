@@ -2,7 +2,7 @@ name: aio
 description: A new Flutter project.
 publish_to: 'none'
 
-version: 0.3.15+11.12.2026
+version: 0.3.16+11.13.2026
 
 environment:
   sdk: '>=3.7.2'

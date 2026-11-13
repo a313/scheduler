@@ -1,10 +1,12 @@
 import 'package:aio/core/utils/util.dart';
+import 'package:aio/domain/entities/translate_language.dart';
 import 'package:aio/theme/app_fonts.dart';
 import 'package:aio/widgets/base/base_scafold_appbar.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
 import '../components/transcript_bubble_item.dart';
+import '../components/transcript_history_item.dart';
 import 'meeting_controller.dart';
 
 class MeetingPage extends GetView<MeetingController> {
@@ -12,16 +14,13 @@ class MeetingPage extends GetView<MeetingController> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = LanguagePalette(
-      controller.languageA.code,
-      controller.languageB.code,
-    );
+    final palette = LanguagePalette.of(controller.config);
     return BaseScaffoldAppBar(
       onPopInvoked: controller.onWillLeave,
       titleWidget: Text(
-        '${controller.languageA.flag} ${controller.languageA.code.toUpperCase()}'
-        '  ⇄  '
-        '${controller.languageB.flag} ${controller.languageB.code.toUpperCase()}',
+        describeTranslateConfig(controller.config),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
       actions: [
         GetBuilder<MeetingController>(
@@ -41,9 +40,9 @@ class MeetingPage extends GetView<MeetingController> {
           _Legend(palette: palette),
           Expanded(
             child: GetBuilder<MeetingController>(
+              id: MeetingController.finishedId,
               builder: (c) {
-                final bubbles = c.bubbles;
-                if (bubbles.isEmpty) {
+                if (c.isTranscriptEmpty) {
                   return Center(
                     child: Padding(
                       padding: const EdgeInsets.all(32),
@@ -59,12 +58,13 @@ class MeetingPage extends GetView<MeetingController> {
                     ),
                   );
                 }
+                final bubbles = c.finishedBubbles;
                 // Reversed so the list sticks to the newest bubble.
                 return ListView.builder(
                   reverse: true,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
-                    vertical: 8,
+                    vertical: 4,
                   ),
                   itemCount: bubbles.length,
                   itemBuilder: (_, i) {
@@ -79,6 +79,7 @@ class MeetingPage extends GetView<MeetingController> {
               },
             ),
           ),
+          _ActiveBubbles(palette: palette),
           const _RecordBar(),
         ],
       ),
@@ -112,15 +113,58 @@ class _Legend extends StatelessWidget {
         ),
       ],
     );
+    final langs = c.languages;
+    if (langs.isEmpty) return const SizedBox.shrink();
+    final items = [
+      for (final (i, l) in langs.indexed)
+        item(
+          l.flag,
+          c.mode == TranslateMode.oneWay && i == 0
+              ? '${l.name} (${'Target'.tr})'
+              : l.name,
+          l.code,
+        ),
+    ];
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          item(c.languageA.flag, c.languageA.name, c.languageA.code),
-          item(c.languageB.flag, c.languageB.name, c.languageB.code),
-        ],
-      ),
+      child: Wrap(spacing: 16, runSpacing: 4, children: items),
+    );
+  }
+}
+
+/// Bubbles still being spoken / translated: outside the list, always pinned
+/// right above the record bar. Rebuilt on every token.
+class _ActiveBubbles extends StatelessWidget {
+  const _ActiveBubbles({required this.palette});
+
+  final LanguagePalette palette;
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<MeetingController>(
+      id: MeetingController.activeId,
+      builder: (c) {
+        final bubbles = c.activeBubbles;
+        if (bubbles.isEmpty) return const SizedBox.shrink();
+        return ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: context.screenHeight * 0.4),
+          child: SingleChildScrollView(
+            reverse: true,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final bubble in bubbles)
+                  TranscriptBubbleItem(
+                    key: ValueKey(bubble.id),
+                    bubble: bubble,
+                    palette: palette,
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
@@ -133,45 +177,30 @@ class _RecordBar extends StatelessWidget {
     return GetBuilder<MeetingController>(
       builder: (c) {
         final recording = c.isRecording;
-        final label = switch (c.status) {
-          MeetingStatus.idle => 'Tap to record'.tr,
-          MeetingStatus.connecting => 'Connecting…'.tr,
-          MeetingStatus.recording => 'Recording · tap to stop'.tr,
-          MeetingStatus.stopping => 'Stopping…'.tr,
-        };
         final color = recording ? context.funcRadicalRed : context.primaryDark;
         return Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SizedBox(
-                width: 72,
-                height: 72,
-                child:
-                    c.isBusy
-                        ? Padding(
-                          padding: const EdgeInsets.all(18),
-                          child: CircularProgressIndicator(color: color),
-                        )
-                        : FloatingActionButton(
-                          heroTag: null,
-                          shape: const CircleBorder(),
-                          backgroundColor: color,
-                          onPressed: c.onToggleRecord,
-                          child: Icon(
-                            recording ? Icons.stop_rounded : Icons.mic_rounded,
-                            size: 36,
-                            color: context.neutral100,
-                          ),
-                        ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                label,
-                style: AppFonts.pSmall.copyWith(color: context.neutral700),
-              ),
-            ],
+          padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
+          child: SizedBox(
+            width: 56,
+            height: 56,
+            child:
+                c.isBusy
+                    ? Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: CircularProgressIndicator(color: color),
+                    )
+                    : FloatingActionButton(
+                      heroTag: null,
+                      shape: const CircleBorder(),
+                      backgroundColor: color,
+                      tooltip: recording ? 'Stop'.tr : 'Record'.tr,
+                      onPressed: c.onToggleRecord,
+                      child: Icon(
+                        recording ? Icons.stop_rounded : Icons.mic_rounded,
+                        size: 28,
+                        color: context.neutral100,
+                      ),
+                    ),
           ),
         );
       },

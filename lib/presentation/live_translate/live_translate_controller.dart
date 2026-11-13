@@ -6,7 +6,7 @@ import 'package:aio/routes/routes.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
-import 'components/language_picker_bottomsheet.dart';
+import 'components/translate_setup_bottomsheet.dart';
 
 class LiveTranslateController extends BaseController {
   TranscriptRepo get _repo => Get.find();
@@ -30,20 +30,23 @@ class LiveTranslateController extends BaseController {
     update();
   }
 
-  /// Shows the language checklist (pre-filled with the last pair), saves the
-  /// choice, then opens the meeting screen.
+  /// Shows the mode + language sheet (pre-filled with the last languages),
+  /// saves the languages, then opens the meeting screen.
   Future<void> onTappedStart() async {
     final last =
         local.getTranslateLanguages().map(TranslateLanguage.of).toList();
-    final result = await bottomSheet<List<TranslateLanguage>>(
-      LanguagePickerBottomSheet(initial: last),
+    final config = await bottomSheet<TranslateConfig>(
+      TranslateSetupBottomSheet(initial: last),
     );
-    if (result == null || result.length != 2) return;
+    if (config == null || !config.mode.isValid(config.languages.length)) {
+      return;
+    }
 
-    final [a, b] = result;
-    await local.savedTranslateLanguages(a.code, b.code);
+    if (config.languages.isNotEmpty) {
+      await local.savedTranslateLanguages(config.languages);
+    }
 
-    await Get.toNamed(Routes.meeting, arguments: [a, b]);
+    await Get.toNamed(Routes.meeting, arguments: config);
     await loadRecords();
   }
 

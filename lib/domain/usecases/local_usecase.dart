@@ -81,16 +81,17 @@ class LocalUseCases {
     return _.getPeriodsDuration();
   }
 
-  /// Language pair for live translation. Defaults to VI - KO.
+  /// Last languages chosen for live translation (up to 3, in the order they
+  /// were picked). Defaults to VI, KO.
   List<String> getTranslateLanguages() {
     final codes = _.getTranslateLanguages();
-    if (codes == null || codes.length != 2) {
+    if (codes == null || codes.isEmpty) {
       return [TranslateLanguage.defaultA, TranslateLanguage.defaultB];
     }
     return codes;
   }
 
-  Future<void> savedTranslateLanguages(String a, String b) {
-    return _.savedTranslateLanguages([a, b]);
+  Future<void> savedTranslateLanguages(List<String> codes) {
+    return _.savedTranslateLanguages(codes);
   }
 }

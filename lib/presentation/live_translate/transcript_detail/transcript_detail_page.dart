@@ -1,7 +1,6 @@
 import 'package:aio/core/utils/util.dart';
 import 'package:aio/domain/entities/transcript_bubble.dart';
 import 'package:aio/domain/entities/transcript_record.dart';
-import 'package:aio/domain/entities/translate_language.dart';
 import 'package:aio/domain/repo_abs/transcript_repo_abs.dart';
 import 'package:aio/theme/app_fonts.dart';
 import 'package:aio/widgets/base/base_scafold_appbar.dart';
@@ -31,9 +30,7 @@ class _TranscriptDetailPageState extends State<TranscriptDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    final a = TranslateLanguage.of(record.languageA);
-    final b = TranslateLanguage.of(record.languageB);
-    final palette = LanguagePalette(record.languageA, record.languageB);
+    final palette = LanguagePalette.of(record.config);
     final meta = AppFonts.pSmall.copyWith(color: context.neutral700);
 
     return BaseScaffoldAppBar(
@@ -46,8 +43,7 @@ class _TranscriptDetailPageState extends State<TranscriptDetailPage> {
               children: [
                 Expanded(
                   child: Text(
-                    '${a.flag} ${a.code.toUpperCase()}  ⇄  '
-                    '${b.flag} ${b.code.toUpperCase()}  ·  '
+                    '${describeTranslateConfig(record.config)}  ·  '
                     '${DateFormat('dd/MM/yyyy HH:mm').format(record.createdAt)}',
                     style: meta,
                   ),

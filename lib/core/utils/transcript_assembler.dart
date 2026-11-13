@@ -27,6 +27,26 @@ class TranscriptAssembler {
 
   bool get isEmpty => _display.isEmpty;
 
+  /// Number of leading [bubbles] that are done and will never change again:
+  /// closed, and either the translation moved past them or they have nothing
+  /// to translate (transcript mode, or speech already in the target
+  /// language). The rest are still being spoken or translated.
+  int get finishedCount => _finishedCount;
+  int _finishedCount = 0;
+
+  void _updateFinished() {
+    var n = _finishedCount;
+    while (n < _bubbles.length && _isDone(n)) {
+      n++;
+    }
+    _finishedCount = n;
+  }
+
+  bool _isDone(int i) {
+    final b = _bubbles[i];
+    return b.closed && (i < _translationIdx || !b.needsTranslation);
+  }
+
   static const _hardTerminators = {'。', '？', '！', '…', '؟', '।'};
   static const _softTerminators = {'.', '?', '!'};
 
@@ -37,6 +57,7 @@ class TranscriptAssembler {
     }
     _translationIdx = ctx.translationIdx;
     _nextId = ctx.nextId;
+    _updateFinished();
 
     final pending = tokens.where((t) => !t.isFinal).toList();
     if (pending.isEmpty) {
@@ -48,7 +69,9 @@ class TranscriptAssembler {
     final lastOpen = _bubbles.isNotEmpty && !_bubbles.last.closed
         ? _bubbles.length - 1
         : _bubbles.length;
-    final start = min(_translationIdx, lastOpen);
+    // Finished bubbles are never touched, so they are not copied: the
+    // finished part of [bubbles] keeps the same objects across responses.
+    final start = max(min(_translationIdx, lastOpen), _finishedCount);
     final preview = [
       ..._bubbles.sublist(0, start),
       ..._bubbles.sublist(start).map((b) => b.copy()),
@@ -68,12 +91,14 @@ class TranscriptAssembler {
       b.closed = true;
     }
     _translationIdx = _bubbles.length;
+    _finishedCount = _bubbles.length;
     _display = List.of(_bubbles);
   }
 
   void clear() {
     _bubbles.clear();
     _translationIdx = 0;
+    _finishedCount = 0;
     _display = const [];
   }
 
@@ -164,6 +189,7 @@ class TranscriptAssembler {
 
     // The translated text belongs to another speaker / language: jump ahead.
     bool matches(TranscriptBubble b) =>
+        (!b.closed || b.needsTranslation) &&
         (t.speaker == null || b.speaker == null || b.speaker == t.speaker) &&
         (t.sourceLanguage == null ||
             b.language == null ||
@@ -178,6 +204,8 @@ class TranscriptAssembler {
     }
 
     final target = list[idx];
+    // Nothing left to translate: never touch a finished bubble.
+    if (target.closed && !target.needsTranslation) return;
     if (ctx.pending) {
       target.translationPending += t.text;
     } else {

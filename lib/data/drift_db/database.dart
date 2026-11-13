@@ -17,7 +17,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -26,6 +26,14 @@ class AppDatabase extends _$AppDatabase {
       if (from < 2) {
         await m.createTable(transcriptTable);
         await m.createTable(transcriptLineTable);
+      } else if (from < 3) {
+        await m.addColumn(transcriptTable, transcriptTable.mode);
+        await m.addColumn(transcriptTable, transcriptTable.languages);
+        // v2 rows are two-way pairs.
+        await customStatement(
+          'UPDATE ${transcriptTable.actualTableName} '
+          "SET languages = language_a || ',' || language_b",
+        );
       }
     },
     // Needed for ON DELETE CASCADE on transcript lines.

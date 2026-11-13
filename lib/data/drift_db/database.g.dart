@@ -974,6 +974,28 @@ class $TranscriptTableTable extends TranscriptTable
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _modeMeta = const VerificationMeta('mode');
+  @override
+  late final GeneratedColumn<String> mode = GeneratedColumn<String>(
+    'mode',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('two_way'),
+  );
+  static const VerificationMeta _languagesMeta = const VerificationMeta(
+    'languages',
+  );
+  @override
+  late final GeneratedColumn<String> languages = GeneratedColumn<String>(
+    'languages',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -982,6 +1004,8 @@ class $TranscriptTableTable extends TranscriptTable
     durationMs,
     languageA,
     languageB,
+    mode,
+    languages,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1036,6 +1060,18 @@ class $TranscriptTableTable extends TranscriptTable
     } else if (isInserting) {
       context.missing(_languageBMeta);
     }
+    if (data.containsKey('mode')) {
+      context.handle(
+        _modeMeta,
+        mode.isAcceptableOrUnknown(data['mode']!, _modeMeta),
+      );
+    }
+    if (data.containsKey('languages')) {
+      context.handle(
+        _languagesMeta,
+        languages.isAcceptableOrUnknown(data['languages']!, _languagesMeta),
+      );
+    }
     return context;
   }
 
@@ -1075,6 +1111,16 @@ class $TranscriptTableTable extends TranscriptTable
             DriftSqlType.string,
             data['${effectivePrefix}language_b'],
           )!,
+      mode:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}mode'],
+          )!,
+      languages:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}languages'],
+          )!,
     );
   }
 
@@ -1090,8 +1136,16 @@ class transcript_drift extends DataClass
   final String name;
   final DateTime createdAt;
   final int durationMs;
+
+  /// Legacy (v2): the two-way pair. Still filled with the first 2 languages.
   final String languageA;
   final String languageB;
+
+  /// `TranslateMode.value`. v2 rows were all two-way.
+  final String mode;
+
+  /// Comma-separated language codes, see `TranslateConfig.languages`.
+  final String languages;
   const transcript_drift({
     required this.id,
     required this.name,
@@ -1099,6 +1153,8 @@ class transcript_drift extends DataClass
     required this.durationMs,
     required this.languageA,
     required this.languageB,
+    required this.mode,
+    required this.languages,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1109,6 +1165,8 @@ class transcript_drift extends DataClass
     map['duration_ms'] = Variable<int>(durationMs);
     map['language_a'] = Variable<String>(languageA);
     map['language_b'] = Variable<String>(languageB);
+    map['mode'] = Variable<String>(mode);
+    map['languages'] = Variable<String>(languages);
     return map;
   }
 
@@ -1120,6 +1178,8 @@ class transcript_drift extends DataClass
       durationMs: Value(durationMs),
       languageA: Value(languageA),
       languageB: Value(languageB),
+      mode: Value(mode),
+      languages: Value(languages),
     );
   }
 
@@ -1135,6 +1195,8 @@ class transcript_drift extends DataClass
       durationMs: serializer.fromJson<int>(json['durationMs']),
       languageA: serializer.fromJson<String>(json['languageA']),
       languageB: serializer.fromJson<String>(json['languageB']),
+      mode: serializer.fromJson<String>(json['mode']),
+      languages: serializer.fromJson<String>(json['languages']),
     );
   }
   @override
@@ -1147,6 +1209,8 @@ class transcript_drift extends DataClass
       'durationMs': serializer.toJson<int>(durationMs),
       'languageA': serializer.toJson<String>(languageA),
       'languageB': serializer.toJson<String>(languageB),
+      'mode': serializer.toJson<String>(mode),
+      'languages': serializer.toJson<String>(languages),
     };
   }
 
@@ -1157,6 +1221,8 @@ class transcript_drift extends DataClass
     int? durationMs,
     String? languageA,
     String? languageB,
+    String? mode,
+    String? languages,
   }) => transcript_drift(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -1164,6 +1230,8 @@ class transcript_drift extends DataClass
     durationMs: durationMs ?? this.durationMs,
     languageA: languageA ?? this.languageA,
     languageB: languageB ?? this.languageB,
+    mode: mode ?? this.mode,
+    languages: languages ?? this.languages,
   );
   transcript_drift copyWithCompanion(TranscriptTableCompanion data) {
     return transcript_drift(
@@ -1174,6 +1242,8 @@ class transcript_drift extends DataClass
           data.durationMs.present ? data.durationMs.value : this.durationMs,
       languageA: data.languageA.present ? data.languageA.value : this.languageA,
       languageB: data.languageB.present ? data.languageB.value : this.languageB,
+      mode: data.mode.present ? data.mode.value : this.mode,
+      languages: data.languages.present ? data.languages.value : this.languages,
     );
   }
 
@@ -1185,14 +1255,24 @@ class transcript_drift extends DataClass
           ..write('createdAt: $createdAt, ')
           ..write('durationMs: $durationMs, ')
           ..write('languageA: $languageA, ')
-          ..write('languageB: $languageB')
+          ..write('languageB: $languageB, ')
+          ..write('mode: $mode, ')
+          ..write('languages: $languages')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, name, createdAt, durationMs, languageA, languageB);
+  int get hashCode => Object.hash(
+    id,
+    name,
+    createdAt,
+    durationMs,
+    languageA,
+    languageB,
+    mode,
+    languages,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1202,7 +1282,9 @@ class transcript_drift extends DataClass
           other.createdAt == this.createdAt &&
           other.durationMs == this.durationMs &&
           other.languageA == this.languageA &&
-          other.languageB == this.languageB);
+          other.languageB == this.languageB &&
+          other.mode == this.mode &&
+          other.languages == this.languages);
 }
 
 class TranscriptTableCompanion extends UpdateCompanion<transcript_drift> {
@@ -1212,6 +1294,8 @@ class TranscriptTableCompanion extends UpdateCompanion<transcript_drift> {
   final Value<int> durationMs;
   final Value<String> languageA;
   final Value<String> languageB;
+  final Value<String> mode;
+  final Value<String> languages;
   const TranscriptTableCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -1219,6 +1303,8 @@ class TranscriptTableCompanion extends UpdateCompanion<transcript_drift> {
     this.durationMs = const Value.absent(),
     this.languageA = const Value.absent(),
     this.languageB = const Value.absent(),
+    this.mode = const Value.absent(),
+    this.languages = const Value.absent(),
   });
   TranscriptTableCompanion.insert({
     this.id = const Value.absent(),
@@ -1227,6 +1313,8 @@ class TranscriptTableCompanion extends UpdateCompanion<transcript_drift> {
     this.durationMs = const Value.absent(),
     required String languageA,
     required String languageB,
+    this.mode = const Value.absent(),
+    this.languages = const Value.absent(),
   }) : name = Value(name),
        createdAt = Value(createdAt),
        languageA = Value(languageA),
@@ -1238,6 +1326,8 @@ class TranscriptTableCompanion extends UpdateCompanion<transcript_drift> {
     Expression<int>? durationMs,
     Expression<String>? languageA,
     Expression<String>? languageB,
+    Expression<String>? mode,
+    Expression<String>? languages,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -1246,6 +1336,8 @@ class TranscriptTableCompanion extends UpdateCompanion<transcript_drift> {
       if (durationMs != null) 'duration_ms': durationMs,
       if (languageA != null) 'language_a': languageA,
       if (languageB != null) 'language_b': languageB,
+      if (mode != null) 'mode': mode,
+      if (languages != null) 'languages': languages,
     });
   }
 
@@ -1256,6 +1348,8 @@ class TranscriptTableCompanion extends UpdateCompanion<transcript_drift> {
     Value<int>? durationMs,
     Value<String>? languageA,
     Value<String>? languageB,
+    Value<String>? mode,
+    Value<String>? languages,
   }) {
     return TranscriptTableCompanion(
       id: id ?? this.id,
@@ -1264,6 +1358,8 @@ class TranscriptTableCompanion extends UpdateCompanion<transcript_drift> {
       durationMs: durationMs ?? this.durationMs,
       languageA: languageA ?? this.languageA,
       languageB: languageB ?? this.languageB,
+      mode: mode ?? this.mode,
+      languages: languages ?? this.languages,
     );
   }
 
@@ -1288,6 +1384,12 @@ class TranscriptTableCompanion extends UpdateCompanion<transcript_drift> {
     if (languageB.present) {
       map['language_b'] = Variable<String>(languageB.value);
     }
+    if (mode.present) {
+      map['mode'] = Variable<String>(mode.value);
+    }
+    if (languages.present) {
+      map['languages'] = Variable<String>(languages.value);
+    }
     return map;
   }
 
@@ -1299,7 +1401,9 @@ class TranscriptTableCompanion extends UpdateCompanion<transcript_drift> {
           ..write('createdAt: $createdAt, ')
           ..write('durationMs: $durationMs, ')
           ..write('languageA: $languageA, ')
-          ..write('languageB: $languageB')
+          ..write('languageB: $languageB, ')
+          ..write('mode: $mode, ')
+          ..write('languages: $languages')
           ..write(')'))
         .toString();
   }
@@ -2315,6 +2419,8 @@ typedef $$TranscriptTableTableCreateCompanionBuilder =
       Value<int> durationMs,
       required String languageA,
       required String languageB,
+      Value<String> mode,
+      Value<String> languages,
     });
 typedef $$TranscriptTableTableUpdateCompanionBuilder =
     TranscriptTableCompanion Function({
@@ -2324,6 +2430,8 @@ typedef $$TranscriptTableTableUpdateCompanionBuilder =
       Value<int> durationMs,
       Value<String> languageA,
       Value<String> languageB,
+      Value<String> mode,
+      Value<String> languages,
     });
 
 final class $$TranscriptTableTableReferences
@@ -2399,6 +2507,16 @@ class $$TranscriptTableTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get mode => $composableBuilder(
+    column: $table.mode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get languages => $composableBuilder(
+    column: $table.languages,
+    builder: (column) => ColumnFilters(column),
+  );
+
   Expression<bool> transcriptLineTableRefs(
     Expression<bool> Function($$TranscriptLineTableTableFilterComposer f) f,
   ) {
@@ -2463,6 +2581,16 @@ class $$TranscriptTableTableOrderingComposer
     column: $table.languageB,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get mode => $composableBuilder(
+    column: $table.mode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get languages => $composableBuilder(
+    column: $table.languages,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$TranscriptTableTableAnnotationComposer
@@ -2493,6 +2621,12 @@ class $$TranscriptTableTableAnnotationComposer
 
   GeneratedColumn<String> get languageB =>
       $composableBuilder(column: $table.languageB, builder: (column) => column);
+
+  GeneratedColumn<String> get mode =>
+      $composableBuilder(column: $table.mode, builder: (column) => column);
+
+  GeneratedColumn<String> get languages =>
+      $composableBuilder(column: $table.languages, builder: (column) => column);
 
   Expression<T> transcriptLineTableRefs<T extends Object>(
     Expression<T> Function($$TranscriptLineTableTableAnnotationComposer a) f,
@@ -2564,6 +2698,8 @@ class $$TranscriptTableTableTableManager
                 Value<int> durationMs = const Value.absent(),
                 Value<String> languageA = const Value.absent(),
                 Value<String> languageB = const Value.absent(),
+                Value<String> mode = const Value.absent(),
+                Value<String> languages = const Value.absent(),
               }) => TranscriptTableCompanion(
                 id: id,
                 name: name,
@@ -2571,6 +2707,8 @@ class $$TranscriptTableTableTableManager
                 durationMs: durationMs,
                 languageA: languageA,
                 languageB: languageB,
+                mode: mode,
+                languages: languages,
               ),
           createCompanionCallback:
               ({
@@ -2580,6 +2718,8 @@ class $$TranscriptTableTableTableManager
                 Value<int> durationMs = const Value.absent(),
                 required String languageA,
                 required String languageB,
+                Value<String> mode = const Value.absent(),
+                Value<String> languages = const Value.absent(),
               }) => TranscriptTableCompanion.insert(
                 id: id,
                 name: name,
@@ -2587,6 +2727,8 @@ class $$TranscriptTableTableTableManager
                 durationMs: durationMs,
                 languageA: languageA,
                 languageB: languageB,
+                mode: mode,
+                languages: languages,
               ),
           withReferenceMapper:
               (p0) =>

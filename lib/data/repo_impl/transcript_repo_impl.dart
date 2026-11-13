@@ -1,5 +1,6 @@
 import 'package:aio/data/drift_db/database.dart';
 import 'package:aio/domain/entities/transcript_record.dart';
+import 'package:aio/domain/entities/translate_language.dart';
 import 'package:aio/domain/repo_abs/transcript_repo_abs.dart';
 import 'package:drift/drift.dart';
 
@@ -22,8 +23,11 @@ class TranscriptRepoImpl extends TranscriptRepo {
             name: r.name,
             createdAt: r.createdAt,
             duration: Duration(milliseconds: r.durationMs),
-            languageA: r.languageA,
-            languageB: r.languageB,
+            config: TranslateConfig(
+              TranslateMode.of(r.mode),
+              // v2 rows were filled by the v3 migration.
+              r.languages.isEmpty ? const [] : r.languages.split(','),
+            ),
           ),
         )
         .toList();
@@ -50,6 +54,7 @@ class TranscriptRepoImpl extends TranscriptRepo {
 
   @override
   Future<int> save(TranscriptRecord record) {
+    final langs = record.config.languages;
     return _db.transaction(() async {
       final id = await _db
           .into(_db.transcriptTable)
@@ -58,8 +63,10 @@ class TranscriptRepoImpl extends TranscriptRepo {
               name: record.name,
               createdAt: record.createdAt,
               durationMs: Value(record.duration.inMilliseconds),
-              languageA: record.languageA,
-              languageB: record.languageB,
+              languageA: langs.isNotEmpty ? langs[0] : '',
+              languageB: langs.length > 1 ? langs[1] : '',
+              mode: Value(record.config.mode.value),
+              languages: Value(langs.join(',')),
             ),
           );
       await _db.batch((b) {

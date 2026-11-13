@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:developer' as developer;
+import 'dart:math' as math;
 
 import 'package:aio/core/env.dart';
 import 'package:aio/core/utils/constants/enums.dart';
@@ -16,16 +18,37 @@ import 'package:intl/intl.dart';
 import 'package:record/record.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
-import '../components/save_transcript_popup.dart';
+import '../components/save_transcript_bottomsheet.dart';
 
 enum MeetingStatus { idle, connecting, recording, stopping }
 
 class MeetingController extends BaseController {
-  late final TranslateLanguage languageA;
-  late final TranslateLanguage languageB;
+  late final TranslateConfig config;
+
+  TranslateMode get mode => config.mode;
+
+  /// Chosen languages, in the order they were picked.
+  late final List<TranslateLanguage> languages =
+      config.languages.map(TranslateLanguage.of).toList();
+
+  /// GetBuilder id of the finished bubbles list.
+  static const finishedId = 'finished';
+
+  /// GetBuilder id of the bubbles still being spoken / translated.
+  static const activeId = 'active';
 
   final _assembler = TranscriptAssembler();
   List<TranscriptBubble> get bubbles => _assembler.bubbles;
+
+  /// Bubbles whose translation is done. Only grows while recording, so the
+  /// list view is rebuilt only when a bubble is added.
+  List<TranscriptBubble> finishedBubbles = const [];
+
+  /// Bubbles still being spoken or translated, shown below the list.
+  List<TranscriptBubble> activeBubbles = const [];
+
+  bool get isTranscriptEmpty =>
+      finishedBubbles.isEmpty && activeBubbles.isEmpty;
 
   MeetingStatus status = MeetingStatus.idle;
   bool get isRecording => status == MeetingStatus.recording;
@@ -58,14 +81,13 @@ class MeetingController extends BaseController {
   @override
   void onInit() {
     final args = Get.arguments;
-    if (args is List && args.length == 2) {
-      languageA = args[0] as TranslateLanguage;
-      languageB = args[1] as TranslateLanguage;
-    } else {
-      final codes = local.getTranslateLanguages();
-      languageA = TranslateLanguage.of(codes[0]);
-      languageB = TranslateLanguage.of(codes[1]);
-    }
+    config =
+        args is TranslateConfig
+            ? args
+            : TranslateConfig(
+              TranslateMode.oneWay,
+              local.getTranslateLanguages().take(3).toList(),
+            );
     super.onInit();
   }
 
@@ -98,6 +120,13 @@ class MeetingController extends BaseController {
       showSnackBar('Microphone permission is required'.tr);
       return;
     }
+    // Without an input device (e.g. a simulator on a Mac without mic), iOS
+    // throws a native exception in startStream that crashes the app.
+    if (!await _hasInputDevice(recorder)) {
+      await recorder.dispose();
+      showSnackBar('No microphone found'.tr);
+      return;
+    }
     _recorder = recorder;
 
     _setStatus(MeetingStatus.connecting);
@@ -107,8 +136,7 @@ class MeetingController extends BaseController {
     try {
       final session = SonioxSession(
         apiKey: Env.sonioxApiKey,
-        languageA: languageA.code,
-        languageB: languageB.code,
+        config: config,
         onTokens: _onTokens,
         onError: _onSessionError,
         onClosed: _onSessionClosed,
@@ -133,7 +161,10 @@ class MeetingController extends BaseController {
         await session.close();
         return;
       }
-      _audioSub = stream.listen(session.sendAudio);
+      _audioSub = stream.listen((bytes) {
+        if (kDebugMode) _logAudioLevel(bytes);
+        session.sendAudio(bytes);
+      });
       _startedAt ??= DateTime.now();
       _recordingSince = DateTime.now();
       _setStatus(MeetingStatus.recording);
@@ -141,6 +172,48 @@ class MeetingController extends BaseController {
       debugPrint('Live translate start failed: $e');
       await _release();
       showSnackBar('Cannot connect to translation service'.tr);
+    }
+  }
+
+  int _levelBytes = 0;
+  double _levelSquares = 0;
+  int _levelPeak = 0;
+  final _levelClock = Stopwatch();
+
+  /// Debug: logs the RMS / peak of the PCM16 audio about once a second, to
+  /// tell silence (no mic) from real speech. Speech is usually RMS > 300.
+  /// `wall` is the real time it took to receive 1 s of audio: it must be
+  /// ~1000 ms, much less means the recorder sends more audio than real time.
+  void _logAudioLevel(Uint8List bytes) {
+    if (!_levelClock.isRunning) _levelClock.start();
+    final data = ByteData.sublistView(bytes);
+    for (var i = 0; i + 1 < bytes.length; i += 2) {
+      final v = data.getInt16(i, Endian.little);
+      _levelSquares += v * v;
+      _levelPeak = math.max(_levelPeak, v.abs());
+    }
+    _levelBytes += bytes.length;
+    if (_levelBytes < sonioxSampleRate * 2) return;
+    final rms = math.sqrt(_levelSquares / (_levelBytes / 2));
+    final audioMs = _levelBytes * 1000 ~/ (sonioxSampleRate * 2);
+    developer.log(
+      'audio ${audioMs}ms in wall ${_levelClock.elapsedMilliseconds}ms '
+      'rms=${rms.round()} peak=$_levelPeak',
+      name: 'Mic',
+    );
+    _levelClock.reset();
+    _levelBytes = 0;
+    _levelSquares = 0;
+    _levelPeak = 0;
+  }
+
+  Future<bool> _hasInputDevice(AudioRecorder recorder) async {
+    try {
+      return (await recorder.listInputDevices()).isNotEmpty;
+    } catch (e) {
+      // Cannot tell: let startStream try.
+      debugPrint('List input devices failed: $e');
+      return true;
     }
   }
 
@@ -159,7 +232,8 @@ class MeetingController extends BaseController {
     _assembler.clear();
     _startedAt = null;
     _recorded = Duration.zero;
-    update();
+    _splitBubbles();
+    _refreshAll();
   }
 
   /// Back button / swipe back. Returns whether the page may close.
@@ -169,37 +243,34 @@ class MeetingController extends BaseController {
     return _confirmEnd();
   }
 
-  /// Asks to name and save the transcript. Returns `false` when the dialog
-  /// was dismissed, so the meeting goes on.
+  /// Asks to name and save the transcript. Returns `false` when the sheet
+  /// was dismissed, so the meeting goes on. Save / Don't save both leave.
   Future<bool> _confirmEnd() async {
     if (!hasTranscript) return true;
     if (_prompting) return false;
     _prompting = true;
     try {
       final startedAt = _startedAt ?? DateTime.now();
-      final result = await showPopup<SaveTranscriptResult>(
-        SaveTranscriptPopup(
+      final result = await bottomSheet<SaveTranscriptResult>(
+        SaveTranscriptBottomSheet(
           defaultName:
               '${'Meeting'.tr} ${DateFormat('dd/MM HH:mm').format(startedAt)}',
         ),
       );
       if (result == null) return false;
-      if (result.shouldSave) {
-        return await _save(result.name!, startedAt);
-      }
+      if (result.shouldSave) await _save(result.name!, startedAt);
       return true;
     } finally {
       _prompting = false;
     }
   }
 
-  Future<bool> _save(String name, DateTime startedAt) async {
+  Future<void> _save(String name, DateTime startedAt) async {
     final record = TranscriptRecord(
       name: name,
       createdAt: startedAt,
       duration: recordedDuration,
-      languageA: languageA.code,
-      languageB: languageB.code,
+      config: config,
       lines:
           bubbles
               .where((b) => b.originalText.isNotEmpty)
@@ -209,17 +280,36 @@ class MeetingController extends BaseController {
     try {
       await Get.find<TranscriptRepo>().save(record);
       showSnackBar('Transcript saved'.tr, type: SnackBarType.success);
-      return true;
     } catch (e) {
       debugPrint('Save transcript failed: $e');
       showSnackBar('Cannot save transcript'.tr);
-      return false;
     }
   }
 
   void _onTokens(List<SonioxToken> tokens) {
     _assembler.process(tokens);
+    final wasEmpty = isTranscriptEmpty;
+    final finishedChanged = _splitBubbles();
+    // The empty hint lives in the list area, so it depends on both lists.
+    if (finishedChanged || wasEmpty != isTranscriptEmpty) update([finishedId]);
+    update([activeId]);
+  }
+
+  /// Splits [bubbles] into [finishedBubbles] and [activeBubbles]. Returns
+  /// whether [finishedBubbles] changed.
+  bool _splitBubbles() {
+    final all = bubbles;
+    final n = _assembler.finishedCount;
+    activeBubbles = all.sublist(n);
+    if (n == finishedBubbles.length) return false;
+    finishedBubbles = all.sublist(0, n);
+    return true;
+  }
+
+  void _refreshAll() {
+    if (isClosed) return;
     update();
+    update([finishedId, activeId]);
   }
 
   void _onSessionError(String message) {
@@ -255,11 +345,12 @@ class MeetingController extends BaseController {
     await WakelockPlus.disable();
 
     _assembler.closeSession();
+    _splitBubbles();
     if (!isClosed) _setStatus(MeetingStatus.idle);
   }
 
   void _setStatus(MeetingStatus value) {
     status = value;
-    if (!isClosed) update();
+    _refreshAll();
   }
 }

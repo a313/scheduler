@@ -2,6 +2,7 @@ import 'package:aio/core/utils/util.dart';
 import 'package:aio/domain/entities/transcript_record.dart';
 import 'package:aio/domain/entities/translate_language.dart';
 import 'package:aio/theme/app_fonts.dart';
+import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -12,6 +13,27 @@ String formatTranscriptDuration(Duration d) {
   final m = d.inMinutes.remainder(60);
   final s = d.inSeconds.remainder(60);
   return h > 0 ? '$h:${two(m)}:${two(s)}' : '${two(m)}:${two(s)}';
+}
+
+/// Mode + languages in one line, e.g. `🇻🇳 VI ⇄ 🇰🇷 KO`,
+/// `🇰🇷 KO, 🇬🇧 EN → 🇻🇳 VI` or `Transcript · 🇻🇳 VI`.
+/// [names] uses full language names instead of codes.
+String describeTranslateConfig(TranslateConfig config, {bool names = false}) {
+  final langs = config.languages.map(TranslateLanguage.of).toList();
+  String label(TranslateLanguage l) =>
+      '${l.flag} ${names ? l.name : l.code.toUpperCase()}';
+  switch (config.mode) {
+    case TranslateMode.transcript:
+      return [
+        'Transcript'.tr,
+        if (langs.isNotEmpty) langs.map(label).join(', '),
+      ].join('  ·  ');
+    case TranslateMode.oneWay:
+      final sources = langs.skip(1).map(label).join(', ');
+      return '${sources.isEmpty ? '' : '$sources '}→ ${label(langs.first)}';
+    case TranslateMode.twoWay:
+      return '${label(langs[0])}  ⇄  ${label(langs[1])}';
+  }
 }
 
 /// One saved transcript: name, time, languages and duration.
@@ -27,8 +49,6 @@ class TranscriptHistoryItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final a = TranslateLanguage.of(record.languageA);
-    final b = TranslateLanguage.of(record.languageB);
     final meta = AppFonts.pSmall.copyWith(color: context.neutral700);
     return Material(
       color: context.neutral100,
@@ -55,7 +75,7 @@ class TranscriptHistoryItem extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${a.flag} ${a.name}  ⇄  ${b.flag} ${b.name}',
+                      describeTranslateConfig(record.config, names: true),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: meta,

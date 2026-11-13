@@ -92,6 +92,42 @@ void main() {
     expect(a.bubbles.single.originalText, 'Xin chào');
   });
 
+  group('finishedCount', () {
+    test('two way: done once the translation moves past', () {
+      a.process([o('Xin chào'), end, o('Bạn')]);
+      expect(a.finishedCount, 0, reason: 'not translated yet');
+      a.process([tr('안녕하세요.')]);
+      expect(a.finishedCount, 0, reason: 'translation may go on');
+      a.process([tr(' 너')]);
+      expect(a.finishedCount, 1);
+      expect(a.bubbles.first.translationText, '안녕하세요.');
+    });
+
+    test('transcript: closed bubbles are done without translation', () {
+      SonioxToken s(String text, {bool fin = true}) =>
+          SonioxToken(text: text, isFinal: fin, speaker: '1', language: 'vi');
+      a.process([s('Xin chào'), end, s('Tạm'), s(' biệt', fin: false)]);
+      expect(a.finishedCount, 1);
+      final first = a.bubbles.first;
+      a.process([s(' biệt'), s(' nhé', fin: false)]);
+      expect(identical(a.bubbles.first, first), isTrue,
+          reason: 'finished bubbles keep the same object');
+      a.closeSession();
+      expect(a.finishedCount, 2);
+    });
+
+    test('one way: speech in the target language is done when closed', () {
+      // Already in the target language: translation_status none.
+      const target = SonioxToken(
+          text: 'Hello', isFinal: true, speaker: '1', language: 'en');
+      a.process([o('Xin chào'), end, target, end, o('Bạn')]);
+      expect(a.finishedCount, 0, reason: 'first still waits for translation');
+      a.process([tr('Hi.', lang: 'en'), tr(' You', lang: 'en')]);
+      expect(a.bubbles.map((b) => b.translationText), ['Hi.', '', 'You']);
+      expect(a.finishedCount, 2);
+    });
+  });
+
   test('new session never attaches translations to old bubbles', () {
     a.process([o('Xin chào')]);
     a.closeSession();

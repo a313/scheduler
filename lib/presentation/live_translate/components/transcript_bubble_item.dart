@@ -2,32 +2,34 @@ import 'package:aio/core/utils/util.dart';
 import 'package:aio/domain/entities/transcript_bubble.dart';
 import 'package:aio/domain/entities/translate_language.dart';
 import 'package:aio/theme/app_fonts.dart';
-import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
 /// Background colors that tell languages apart (rule 5.4).
 class LanguagePalette {
-  final String languageA;
-  final String languageB;
+  /// Languages in the order they were picked; each gets its own color.
+  final List<String> languages;
 
-  const LanguagePalette(this.languageA, this.languageB);
+  const LanguagePalette(this.languages);
 
-  static const _colorA = Color(0xFF2F80ED);
-  static const _colorB = Color(0xFFF2994A);
+  factory LanguagePalette.of(TranslateConfig config) =>
+      LanguagePalette(config.languages);
+
+  static const _colors = [
+    Color(0xFF2F80ED),
+    Color(0xFFF2994A),
+    Color(0xFF27AE60),
+  ];
 
   Color accent(BuildContext context, String? language) {
-    if (language == languageA) return _colorA;
-    if (language == languageB) return _colorB;
-    return context.neutral600;
+    final i = language == null ? -1 : languages.indexOf(language);
+    if (i < 0 || i >= _colors.length) return context.neutral600;
+    return _colors[i];
   }
 
   Color background(BuildContext context, String? language) => accent(
     context,
     language,
   ).withValues(alpha: context.isLightMode ? 0.14 : 0.28);
-
-  /// Language A on the left, language B on the right.
-  bool isEnd(String? language) => language == languageB;
 }
 
 class TranscriptBubbleItem extends StatelessWidget {
@@ -43,79 +45,51 @@ class TranscriptBubbleItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lang = bubble.language;
-    final isEnd = palette.isEnd(lang);
     final accent = palette.accent(context, lang);
-    final language = lang == null ? null : TranslateLanguage.of(lang);
-
-    final header = [
-      if (bubble.speaker != null) '${'Speaker'.tr} ${bubble.speaker}',
-      if (language != null) '${language.flag} ${language.code.toUpperCase()}',
-    ].join(' · ');
 
     final waitingTranslation =
         bubble.needsTranslation &&
         bubble.translationText.isEmpty &&
         !bubble.closed;
 
-    return Align(
-      alignment: isEnd ? Alignment.centerRight : Alignment.centerLeft,
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: context.screenWidth * 0.82),
-        child: Container(
-          margin: const EdgeInsets.symmetric(vertical: 4),
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
-          decoration: BoxDecoration(
-            color: palette.background(context, lang),
-            border: Border.all(color: accent.withValues(alpha: 0.4)),
-            borderRadius: BorderRadius.only(
-              topLeft: const Radius.circular(16),
-              topRight: const Radius.circular(16),
-              bottomLeft: Radius.circular(isEnd ? 16 : 4),
-              bottomRight: Radius.circular(isEnd ? 4 : 16),
-            ),
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      decoration: BoxDecoration(
+        color: palette.background(context, lang),
+        border: Border.all(color: accent.withValues(alpha: 0.4)),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _TwoPartText(
+            finalText: bubble.original,
+            pendingText: bubble.originalPending,
+            style: AppFonts.pMedium.copyWith(color: context.neutral1100),
+            pendingColor: context.neutral600,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (header.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 4),
-                  child: Text(
-                    header,
-                    style: AppFonts.pSuperSmall.copyWith(color: accent),
-                  ),
-                ),
+          if (bubble.translationText.isNotEmpty || waitingTranslation) ...[
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Divider(height: 1, color: accent.withValues(alpha: 0.3)),
+            ),
+            if (waitingTranslation)
+              Text(
+                '…',
+                style: AppFonts.pMedium.copyWith(color: context.neutral600),
+              )
+            else
               _TwoPartText(
-                finalText: bubble.original,
-                pendingText: bubble.originalPending,
-                style: AppFonts.pMedium.copyWith(color: context.neutral1100),
+                finalText: bubble.translation,
+                pendingText: bubble.translationPending,
+                style: AppFonts.pMedium.copyWith(color: context.neutral900),
                 pendingColor: context.neutral600,
               ),
-              if (bubble.translationText.isNotEmpty || waitingTranslation) ...[
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 6),
-                  child: Divider(
-                    height: 1,
-                    color: accent.withValues(alpha: 0.3),
-                  ),
-                ),
-                if (waitingTranslation)
-                  Text(
-                    '…',
-                    style: AppFonts.pSmall.copyWith(color: context.neutral600),
-                  )
-                else
-                  _TwoPartText(
-                    finalText: bubble.translation,
-                    pendingText: bubble.translationPending,
-                    style: AppFonts.pSmall.copyWith(color: context.neutral900),
-                    pendingColor: context.neutral600,
-                  ),
-              ],
-            ],
-          ),
-        ),
+          ],
+        ],
       ),
     );
   }
