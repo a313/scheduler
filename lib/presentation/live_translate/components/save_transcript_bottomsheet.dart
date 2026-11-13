@@ -49,57 +49,55 @@ class _SaveTranscriptBottomSheetState extends State<SaveTranscriptBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
+    // Get.bottomSheet already lifts the sheet above the keyboard; only drop
+    // the bottom safe area while the keyboard covers it.
     final keyboard = MediaQuery.viewInsetsOf(context).bottom;
-    // Lift the sheet above the keyboard.
-    return Padding(
-      padding: EdgeInsets.only(bottom: keyboard),
-      child: BaseBottomSheet(
-        title: 'Save transcript?'.tr,
-        bottom: keyboard == 0,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: _controller,
-                autofocus: true,
-                maxLength: 100,
-                textCapitalization: TextCapitalization.sentences,
-                textInputAction: TextInputAction.done,
-                onSubmitted: (_) => _save(),
-                style: AppFonts.pMedium.copyWith(color: context.neutral1100),
-                decoration: InputDecoration(
-                  labelText: 'Name'.tr,
-                  hintText: widget.defaultName,
-                  counterText: '',
-                  border: const OutlineInputBorder(),
+    return BaseBottomSheet(
+      title: 'Save transcript?'.tr,
+      bottom: keyboard == 0,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: _controller,
+              autofocus: true,
+              maxLength: 100,
+              textCapitalization: TextCapitalization.sentences,
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => _save(),
+              style: AppFonts.pMedium.copyWith(color: context.neutral1100),
+              decoration: InputDecoration(
+                labelText: 'Name'.tr,
+                hintText: widget.defaultName,
+                counterText: '',
+                border: const OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: BaseButton.largeSecondary(
+                    width: double.infinity,
+                    title: "Don't save".tr,
+                    onPressed:
+                        () => Get.back(
+                          result: const SaveTranscriptResult.discard(),
+                        ),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              Row(
-                children: [
-                  Expanded(
-                    child: BaseButton.largeSecondary(
-                      width: double.infinity,
-                      title: "Don't save".tr,
-                      onPressed:
-                          () => Get.back(
-                            result: const SaveTranscriptResult.discard(),
-                          ),
-                    ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: BaseButton.largePrimary(
+                    title: 'Save'.tr,
+                    onPressed: _save,
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: BaseButton.largePrimary(
-                      title: 'Save'.tr,
-                      onPressed: _save,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );
