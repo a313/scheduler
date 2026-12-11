@@ -14,7 +14,10 @@ class ReminderController extends BaseController
 
   @override
   void onReady() {
-    updateUI();
+    // Show cached data immediately, then always refresh from the DB so the
+    // list doesn't depend on another controller having loaded it first.
+    if (allReminder.isEmpty) change(null, status: RxStatus.loading());
+    getData();
     super.onReady();
   }
 
