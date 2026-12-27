@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
+import 'flashcard_table.dart';
 import 'reminder_table.dart';
 import 'schedule_table.dart';
 import 'transcript_table.dart';
@@ -8,7 +9,14 @@ import 'transcript_table.dart';
 part 'database.g.dart';
 
 @DriftDatabase(
-  tables: [ReminderTable, ScheduleTable, TranscriptTable, TranscriptLineTable],
+  tables: [
+    ReminderTable,
+    ScheduleTable,
+    TranscriptTable,
+    TranscriptLineTable,
+    FlashcardCategoryTable,
+    FlashcardTable,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(driftDatabase(name: 'db_drift'));
@@ -17,7 +25,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -35,8 +43,13 @@ class AppDatabase extends _$AppDatabase {
           "SET languages = language_a || ',' || language_b",
         );
       }
+      // Not part of the chain above: every older version needs these.
+      if (from < 4) {
+        await m.createTable(flashcardCategoryTable);
+        await m.createTable(flashcardTable);
+      }
     },
-    // Needed for ON DELETE CASCADE on transcript lines.
+    // Needed for ON DELETE CASCADE on transcript lines and flashcards.
     beforeOpen: (details) => customStatement('PRAGMA foreign_keys = ON'),
   );
 }

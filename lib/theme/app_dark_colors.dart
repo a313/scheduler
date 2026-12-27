@@ -26,4 +26,6 @@ class AppDarkColors {
   static const neutral200 = Color.fromRGBO(0, 0, 0, 1);
 
   static const bgColor = Color(0xFFFEF1EA);
+
+  static const highlight = Color(0xFFFF9A5C);
 }

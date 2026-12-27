@@ -4,6 +4,7 @@ import 'package:aio/core/state_management/base_controller.dart';
 import 'package:aio/core/utils/util.dart';
 import 'package:aio/domain/entities/feature.dart';
 import 'package:aio/presentation/clock/clock_page.dart';
+import 'package:aio/presentation/flashcard/flashcard_page.dart';
 import 'package:aio/presentation/hex_to_link/hex_to_link_page.dart';
 import 'package:aio/presentation/live_translate/live_translate_page.dart';
 import 'package:aio/presentation/home/components/more_feature.dart';
@@ -189,6 +190,17 @@ class HomeController extends BaseController with GetTickerProviderStateMixin {
             colorFilter: activeColor,
           ),
           label: 'Translate'.tr),
+
+      Feature(
+          key: flashcardPage,
+          page: const FlashcardPage(),
+          icon: BarIcon(
+              path: 'assets/svg/Regular/Cards.svg', colorFilter: normalColor),
+          activeIcon: BarIcon(
+            path: 'assets/svg/Regular/Cards.svg',
+            colorFilter: activeColor,
+          ),
+          label: 'Flashcard'.tr),
 
       Feature(
           key: settingPage,

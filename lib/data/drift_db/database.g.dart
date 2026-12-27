@@ -1889,6 +1889,635 @@ class TranscriptLineTableCompanion
   }
 }
 
+class $FlashcardCategoryTableTable extends FlashcardCategoryTable
+    with TableInfo<$FlashcardCategoryTableTable, flashcard_category_drift> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FlashcardCategoryTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(maxTextLength: 255),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, name, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'flashcard_category_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<flashcard_category_drift> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  flashcard_category_drift map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return flashcard_category_drift(
+      id:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}id'],
+          )!,
+      name:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}name'],
+          )!,
+      createdAt:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.dateTime,
+            data['${effectivePrefix}created_at'],
+          )!,
+    );
+  }
+
+  @override
+  $FlashcardCategoryTableTable createAlias(String alias) {
+    return $FlashcardCategoryTableTable(attachedDatabase, alias);
+  }
+}
+
+class flashcard_category_drift extends DataClass
+    implements Insertable<flashcard_category_drift> {
+  final int id;
+  final String name;
+  final DateTime createdAt;
+  const flashcard_category_drift({
+    required this.id,
+    required this.name,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['name'] = Variable<String>(name);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  FlashcardCategoryTableCompanion toCompanion(bool nullToAbsent) {
+    return FlashcardCategoryTableCompanion(
+      id: Value(id),
+      name: Value(name),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory flashcard_category_drift.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return flashcard_category_drift(
+      id: serializer.fromJson<int>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'name': serializer.toJson<String>(name),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  flashcard_category_drift copyWith({
+    int? id,
+    String? name,
+    DateTime? createdAt,
+  }) => flashcard_category_drift(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  flashcard_category_drift copyWithCompanion(
+    FlashcardCategoryTableCompanion data,
+  ) {
+    return flashcard_category_drift(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('flashcard_category_drift(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, name, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is flashcard_category_drift &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.createdAt == this.createdAt);
+}
+
+class FlashcardCategoryTableCompanion
+    extends UpdateCompanion<flashcard_category_drift> {
+  final Value<int> id;
+  final Value<String> name;
+  final Value<DateTime> createdAt;
+  const FlashcardCategoryTableCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  FlashcardCategoryTableCompanion.insert({
+    this.id = const Value.absent(),
+    required String name,
+    required DateTime createdAt,
+  }) : name = Value(name),
+       createdAt = Value(createdAt);
+  static Insertable<flashcard_category_drift> custom({
+    Expression<int>? id,
+    Expression<String>? name,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  FlashcardCategoryTableCompanion copyWith({
+    Value<int>? id,
+    Value<String>? name,
+    Value<DateTime>? createdAt,
+  }) {
+    return FlashcardCategoryTableCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FlashcardCategoryTableCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FlashcardTableTable extends FlashcardTable
+    with TableInfo<$FlashcardTableTable, flashcard_drift> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FlashcardTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _categoryIdMeta = const VerificationMeta(
+    'categoryId',
+  );
+  @override
+  late final GeneratedColumn<int> categoryId = GeneratedColumn<int>(
+    'category_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES flashcard_category_table (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _explainMeta = const VerificationMeta(
+    'explain',
+  );
+  @override
+  late final GeneratedColumn<String> explain = GeneratedColumn<String>(
+    'explain',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _rememberedAtMeta = const VerificationMeta(
+    'rememberedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> rememberedAt = GeneratedColumn<DateTime>(
+    'remembered_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    categoryId,
+    title,
+    explain,
+    rememberedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'flashcard_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<flashcard_drift> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('category_id')) {
+      context.handle(
+        _categoryIdMeta,
+        categoryId.isAcceptableOrUnknown(data['category_id']!, _categoryIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryIdMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('explain')) {
+      context.handle(
+        _explainMeta,
+        explain.isAcceptableOrUnknown(data['explain']!, _explainMeta),
+      );
+    }
+    if (data.containsKey('remembered_at')) {
+      context.handle(
+        _rememberedAtMeta,
+        rememberedAt.isAcceptableOrUnknown(
+          data['remembered_at']!,
+          _rememberedAtMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  flashcard_drift map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return flashcard_drift(
+      id:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}id'],
+          )!,
+      categoryId:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}category_id'],
+          )!,
+      title:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}title'],
+          )!,
+      explain:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}explain'],
+          )!,
+      rememberedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}remembered_at'],
+      ),
+    );
+  }
+
+  @override
+  $FlashcardTableTable createAlias(String alias) {
+    return $FlashcardTableTable(attachedDatabase, alias);
+  }
+}
+
+class flashcard_drift extends DataClass implements Insertable<flashcard_drift> {
+  final int id;
+  final int categoryId;
+  final String title;
+  final String explain;
+
+  /// Null until the user marks the card as remembered.
+  final DateTime? rememberedAt;
+  const flashcard_drift({
+    required this.id,
+    required this.categoryId,
+    required this.title,
+    required this.explain,
+    this.rememberedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['category_id'] = Variable<int>(categoryId);
+    map['title'] = Variable<String>(title);
+    map['explain'] = Variable<String>(explain);
+    if (!nullToAbsent || rememberedAt != null) {
+      map['remembered_at'] = Variable<DateTime>(rememberedAt);
+    }
+    return map;
+  }
+
+  FlashcardTableCompanion toCompanion(bool nullToAbsent) {
+    return FlashcardTableCompanion(
+      id: Value(id),
+      categoryId: Value(categoryId),
+      title: Value(title),
+      explain: Value(explain),
+      rememberedAt:
+          rememberedAt == null && nullToAbsent
+              ? const Value.absent()
+              : Value(rememberedAt),
+    );
+  }
+
+  factory flashcard_drift.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return flashcard_drift(
+      id: serializer.fromJson<int>(json['id']),
+      categoryId: serializer.fromJson<int>(json['categoryId']),
+      title: serializer.fromJson<String>(json['title']),
+      explain: serializer.fromJson<String>(json['explain']),
+      rememberedAt: serializer.fromJson<DateTime?>(json['rememberedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'categoryId': serializer.toJson<int>(categoryId),
+      'title': serializer.toJson<String>(title),
+      'explain': serializer.toJson<String>(explain),
+      'rememberedAt': serializer.toJson<DateTime?>(rememberedAt),
+    };
+  }
+
+  flashcard_drift copyWith({
+    int? id,
+    int? categoryId,
+    String? title,
+    String? explain,
+    Value<DateTime?> rememberedAt = const Value.absent(),
+  }) => flashcard_drift(
+    id: id ?? this.id,
+    categoryId: categoryId ?? this.categoryId,
+    title: title ?? this.title,
+    explain: explain ?? this.explain,
+    rememberedAt: rememberedAt.present ? rememberedAt.value : this.rememberedAt,
+  );
+  flashcard_drift copyWithCompanion(FlashcardTableCompanion data) {
+    return flashcard_drift(
+      id: data.id.present ? data.id.value : this.id,
+      categoryId:
+          data.categoryId.present ? data.categoryId.value : this.categoryId,
+      title: data.title.present ? data.title.value : this.title,
+      explain: data.explain.present ? data.explain.value : this.explain,
+      rememberedAt:
+          data.rememberedAt.present
+              ? data.rememberedAt.value
+              : this.rememberedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('flashcard_drift(')
+          ..write('id: $id, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('title: $title, ')
+          ..write('explain: $explain, ')
+          ..write('rememberedAt: $rememberedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, categoryId, title, explain, rememberedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is flashcard_drift &&
+          other.id == this.id &&
+          other.categoryId == this.categoryId &&
+          other.title == this.title &&
+          other.explain == this.explain &&
+          other.rememberedAt == this.rememberedAt);
+}
+
+class FlashcardTableCompanion extends UpdateCompanion<flashcard_drift> {
+  final Value<int> id;
+  final Value<int> categoryId;
+  final Value<String> title;
+  final Value<String> explain;
+  final Value<DateTime?> rememberedAt;
+  const FlashcardTableCompanion({
+    this.id = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.explain = const Value.absent(),
+    this.rememberedAt = const Value.absent(),
+  });
+  FlashcardTableCompanion.insert({
+    this.id = const Value.absent(),
+    required int categoryId,
+    required String title,
+    this.explain = const Value.absent(),
+    this.rememberedAt = const Value.absent(),
+  }) : categoryId = Value(categoryId),
+       title = Value(title);
+  static Insertable<flashcard_drift> custom({
+    Expression<int>? id,
+    Expression<int>? categoryId,
+    Expression<String>? title,
+    Expression<String>? explain,
+    Expression<DateTime>? rememberedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (categoryId != null) 'category_id': categoryId,
+      if (title != null) 'title': title,
+      if (explain != null) 'explain': explain,
+      if (rememberedAt != null) 'remembered_at': rememberedAt,
+    });
+  }
+
+  FlashcardTableCompanion copyWith({
+    Value<int>? id,
+    Value<int>? categoryId,
+    Value<String>? title,
+    Value<String>? explain,
+    Value<DateTime?>? rememberedAt,
+  }) {
+    return FlashcardTableCompanion(
+      id: id ?? this.id,
+      categoryId: categoryId ?? this.categoryId,
+      title: title ?? this.title,
+      explain: explain ?? this.explain,
+      rememberedAt: rememberedAt ?? this.rememberedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (categoryId.present) {
+      map['category_id'] = Variable<int>(categoryId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (explain.present) {
+      map['explain'] = Variable<String>(explain.value);
+    }
+    if (rememberedAt.present) {
+      map['remembered_at'] = Variable<DateTime>(rememberedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FlashcardTableCompanion(')
+          ..write('id: $id, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('title: $title, ')
+          ..write('explain: $explain, ')
+          ..write('rememberedAt: $rememberedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1899,6 +2528,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $TranscriptLineTableTable transcriptLineTable =
       $TranscriptLineTableTable(this);
+  late final $FlashcardCategoryTableTable flashcardCategoryTable =
+      $FlashcardCategoryTableTable(this);
+  late final $FlashcardTableTable flashcardTable = $FlashcardTableTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1908,6 +2540,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     scheduleTable,
     transcriptTable,
     transcriptLineTable,
+    flashcardCategoryTable,
+    flashcardTable,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -1917,6 +2551,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('transcript_line_table', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'flashcard_category_table',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('flashcard_table', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -3169,6 +3810,621 @@ typedef $$TranscriptLineTableTableProcessedTableManager =
       transcript_line_drift,
       PrefetchHooks Function({bool transcriptId})
     >;
+typedef $$FlashcardCategoryTableTableCreateCompanionBuilder =
+    FlashcardCategoryTableCompanion Function({
+      Value<int> id,
+      required String name,
+      required DateTime createdAt,
+    });
+typedef $$FlashcardCategoryTableTableUpdateCompanionBuilder =
+    FlashcardCategoryTableCompanion Function({
+      Value<int> id,
+      Value<String> name,
+      Value<DateTime> createdAt,
+    });
+
+final class $$FlashcardCategoryTableTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $FlashcardCategoryTableTable,
+          flashcard_category_drift
+        > {
+  $$FlashcardCategoryTableTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static MultiTypedResultKey<$FlashcardTableTable, List<flashcard_drift>>
+  _flashcardTableRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.flashcardTable,
+    aliasName: 'flashcard_category_table__id__flashcard_table__category_id',
+  );
+
+  $$FlashcardTableTableProcessedTableManager get flashcardTableRefs {
+    final manager = $$FlashcardTableTableTableManager(
+      $_db,
+      $_db.flashcardTable,
+    ).filter((f) => f.categoryId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_flashcardTableRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$FlashcardCategoryTableTableFilterComposer
+    extends Composer<_$AppDatabase, $FlashcardCategoryTableTable> {
+  $$FlashcardCategoryTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> flashcardTableRefs(
+    Expression<bool> Function($$FlashcardTableTableFilterComposer f) f,
+  ) {
+    final $$FlashcardTableTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.flashcardTable,
+      getReferencedColumn: (t) => t.categoryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$FlashcardTableTableFilterComposer(
+            $db: $db,
+            $table: $db.flashcardTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$FlashcardCategoryTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $FlashcardCategoryTableTable> {
+  $$FlashcardCategoryTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FlashcardCategoryTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FlashcardCategoryTableTable> {
+  $$FlashcardCategoryTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  Expression<T> flashcardTableRefs<T extends Object>(
+    Expression<T> Function($$FlashcardTableTableAnnotationComposer a) f,
+  ) {
+    final $$FlashcardTableTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.flashcardTable,
+      getReferencedColumn: (t) => t.categoryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$FlashcardTableTableAnnotationComposer(
+            $db: $db,
+            $table: $db.flashcardTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$FlashcardCategoryTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FlashcardCategoryTableTable,
+          flashcard_category_drift,
+          $$FlashcardCategoryTableTableFilterComposer,
+          $$FlashcardCategoryTableTableOrderingComposer,
+          $$FlashcardCategoryTableTableAnnotationComposer,
+          $$FlashcardCategoryTableTableCreateCompanionBuilder,
+          $$FlashcardCategoryTableTableUpdateCompanionBuilder,
+          (flashcard_category_drift, $$FlashcardCategoryTableTableReferences),
+          flashcard_category_drift,
+          PrefetchHooks Function({bool flashcardTableRefs})
+        > {
+  $$FlashcardCategoryTableTableTableManager(
+    _$AppDatabase db,
+    $FlashcardCategoryTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer:
+              () => $$FlashcardCategoryTableTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer:
+              () => $$FlashcardCategoryTableTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer:
+              () => $$FlashcardCategoryTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => FlashcardCategoryTableCompanion(
+                id: id,
+                name: name,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String name,
+                required DateTime createdAt,
+              }) => FlashcardCategoryTableCompanion.insert(
+                id: id,
+                name: name,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper:
+              (p0) =>
+                  p0
+                      .map(
+                        (e) => (
+                          e.readTable(table),
+                          $$FlashcardCategoryTableTableReferences(db, table, e),
+                        ),
+                      )
+                      .toList(),
+          prefetchHooksCallback: ({flashcardTableRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (flashcardTableRefs) db.flashcardTable,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (flashcardTableRefs)
+                    await $_getPrefetchedData<
+                      flashcard_category_drift,
+                      $FlashcardCategoryTableTable,
+                      flashcard_drift
+                    >(
+                      currentTable: table,
+                      referencedTable: $$FlashcardCategoryTableTableReferences
+                          ._flashcardTableRefsTable(db),
+                      managerFromTypedResult:
+                          (p0) =>
+                              $$FlashcardCategoryTableTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).flashcardTableRefs,
+                      referencedItemsForCurrentItem:
+                          (item, referencedItems) => referencedItems.where(
+                            (e) => e.categoryId == item.id,
+                          ),
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$FlashcardCategoryTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FlashcardCategoryTableTable,
+      flashcard_category_drift,
+      $$FlashcardCategoryTableTableFilterComposer,
+      $$FlashcardCategoryTableTableOrderingComposer,
+      $$FlashcardCategoryTableTableAnnotationComposer,
+      $$FlashcardCategoryTableTableCreateCompanionBuilder,
+      $$FlashcardCategoryTableTableUpdateCompanionBuilder,
+      (flashcard_category_drift, $$FlashcardCategoryTableTableReferences),
+      flashcard_category_drift,
+      PrefetchHooks Function({bool flashcardTableRefs})
+    >;
+typedef $$FlashcardTableTableCreateCompanionBuilder =
+    FlashcardTableCompanion Function({
+      Value<int> id,
+      required int categoryId,
+      required String title,
+      Value<String> explain,
+      Value<DateTime?> rememberedAt,
+    });
+typedef $$FlashcardTableTableUpdateCompanionBuilder =
+    FlashcardTableCompanion Function({
+      Value<int> id,
+      Value<int> categoryId,
+      Value<String> title,
+      Value<String> explain,
+      Value<DateTime?> rememberedAt,
+    });
+
+final class $$FlashcardTableTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $FlashcardTableTable, flashcard_drift> {
+  $$FlashcardTableTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $FlashcardCategoryTableTable _categoryIdTable(_$AppDatabase db) =>
+      db.flashcardCategoryTable.createAlias(
+        'flashcard_table__category_id__flashcard_category_table__id',
+      );
+
+  $$FlashcardCategoryTableTableProcessedTableManager get categoryId {
+    final $_column = $_itemColumn<int>('category_id')!;
+
+    final manager = $$FlashcardCategoryTableTableTableManager(
+      $_db,
+      $_db.flashcardCategoryTable,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_categoryIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$FlashcardTableTableFilterComposer
+    extends Composer<_$AppDatabase, $FlashcardTableTable> {
+  $$FlashcardTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get explain => $composableBuilder(
+    column: $table.explain,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get rememberedAt => $composableBuilder(
+    column: $table.rememberedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$FlashcardCategoryTableTableFilterComposer get categoryId {
+    final $$FlashcardCategoryTableTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.categoryId,
+          referencedTable: $db.flashcardCategoryTable,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$FlashcardCategoryTableTableFilterComposer(
+                $db: $db,
+                $table: $db.flashcardCategoryTable,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$FlashcardTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $FlashcardTableTable> {
+  $$FlashcardTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get explain => $composableBuilder(
+    column: $table.explain,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get rememberedAt => $composableBuilder(
+    column: $table.rememberedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$FlashcardCategoryTableTableOrderingComposer get categoryId {
+    final $$FlashcardCategoryTableTableOrderingComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.categoryId,
+          referencedTable: $db.flashcardCategoryTable,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$FlashcardCategoryTableTableOrderingComposer(
+                $db: $db,
+                $table: $db.flashcardCategoryTable,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$FlashcardTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FlashcardTableTable> {
+  $$FlashcardTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get explain =>
+      $composableBuilder(column: $table.explain, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get rememberedAt => $composableBuilder(
+    column: $table.rememberedAt,
+    builder: (column) => column,
+  );
+
+  $$FlashcardCategoryTableTableAnnotationComposer get categoryId {
+    final $$FlashcardCategoryTableTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.categoryId,
+          referencedTable: $db.flashcardCategoryTable,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$FlashcardCategoryTableTableAnnotationComposer(
+                $db: $db,
+                $table: $db.flashcardCategoryTable,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$FlashcardTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FlashcardTableTable,
+          flashcard_drift,
+          $$FlashcardTableTableFilterComposer,
+          $$FlashcardTableTableOrderingComposer,
+          $$FlashcardTableTableAnnotationComposer,
+          $$FlashcardTableTableCreateCompanionBuilder,
+          $$FlashcardTableTableUpdateCompanionBuilder,
+          (flashcard_drift, $$FlashcardTableTableReferences),
+          flashcard_drift,
+          PrefetchHooks Function({bool categoryId})
+        > {
+  $$FlashcardTableTableTableManager(
+    _$AppDatabase db,
+    $FlashcardTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer:
+              () => $$FlashcardTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer:
+              () =>
+                  $$FlashcardTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer:
+              () => $$FlashcardTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> categoryId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> explain = const Value.absent(),
+                Value<DateTime?> rememberedAt = const Value.absent(),
+              }) => FlashcardTableCompanion(
+                id: id,
+                categoryId: categoryId,
+                title: title,
+                explain: explain,
+                rememberedAt: rememberedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int categoryId,
+                required String title,
+                Value<String> explain = const Value.absent(),
+                Value<DateTime?> rememberedAt = const Value.absent(),
+              }) => FlashcardTableCompanion.insert(
+                id: id,
+                categoryId: categoryId,
+                title: title,
+                explain: explain,
+                rememberedAt: rememberedAt,
+              ),
+          withReferenceMapper:
+              (p0) =>
+                  p0
+                      .map(
+                        (e) => (
+                          e.readTable(table),
+                          $$FlashcardTableTableReferences(db, table, e),
+                        ),
+                      )
+                      .toList(),
+          prefetchHooksCallback: ({categoryId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                T extends TableManagerState<
+                  dynamic,
+                  dynamic,
+                  dynamic,
+                  dynamic,
+                  dynamic,
+                  dynamic,
+                  dynamic,
+                  dynamic,
+                  dynamic,
+                  dynamic,
+                  dynamic
+                >
+              >(state) {
+                if (categoryId) {
+                  state =
+                      state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.categoryId,
+                            referencedTable: $$FlashcardTableTableReferences
+                                ._categoryIdTable(db),
+                            referencedColumn:
+                                $$FlashcardTableTableReferences
+                                    ._categoryIdTable(db)
+                                    .id,
+                          )
+                          as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$FlashcardTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FlashcardTableTable,
+      flashcard_drift,
+      $$FlashcardTableTableFilterComposer,
+      $$FlashcardTableTableOrderingComposer,
+      $$FlashcardTableTableAnnotationComposer,
+      $$FlashcardTableTableCreateCompanionBuilder,
+      $$FlashcardTableTableUpdateCompanionBuilder,
+      (flashcard_drift, $$FlashcardTableTableReferences),
+      flashcard_drift,
+      PrefetchHooks Function({bool categoryId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3181,4 +4437,11 @@ class $AppDatabaseManager {
       $$TranscriptTableTableTableManager(_db, _db.transcriptTable);
   $$TranscriptLineTableTableTableManager get transcriptLineTable =>
       $$TranscriptLineTableTableTableManager(_db, _db.transcriptLineTable);
+  $$FlashcardCategoryTableTableTableManager get flashcardCategoryTable =>
+      $$FlashcardCategoryTableTableTableManager(
+        _db,
+        _db.flashcardCategoryTable,
+      );
+  $$FlashcardTableTableTableManager get flashcardTable =>
+      $$FlashcardTableTableTableManager(_db, _db.flashcardTable);
 }

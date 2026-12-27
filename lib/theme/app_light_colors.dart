@@ -26,4 +26,7 @@ class AppLightColors {
   static const neutral1100 = Color(0xFF080C0C);
 
   static const bgColor = Color(0xFFFEF1EA);
+
+  /// Highlighted words in text.
+  static const highlight = Color(0xFFC2500F);
 }

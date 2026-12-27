@@ -1,5 +1,6 @@
 import 'package:aio/presentation/class_room/class_room_binding.dart';
 import 'package:aio/presentation/events/events_binding.dart';
+import 'package:aio/presentation/flashcard/flashcard_binding.dart';
 import 'package:aio/presentation/hex_to_link/hex_to_link_binding.dart';
 import 'package:aio/presentation/live_translate/live_translate_binding.dart';
 import 'package:aio/presentation/live_translate/meeting/meeting_binding.dart';
@@ -57,6 +58,7 @@ class AppPages {
         PeriodsBinding(),
         LunarBinding(),
         LiveTranslateBinding(),
+        FlashcardBinding(),
       ],
     ),
     GetPage(

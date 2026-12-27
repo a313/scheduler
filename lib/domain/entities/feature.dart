@@ -18,6 +18,7 @@ const musicPlayerPage = 'MUSIC_PLAYER_PAGE';
 const musicDownloaderPage = 'MUSIC_DOWNLOADER_PAGE';
 const lunarPage = 'LUNAR_PAGE';
 const liveTranslatePage = 'LIVE_TRANSLATE_PAGE';
+const flashcardPage = 'FLASHCARD_PAGE';
 
 class Feature {
   final String key;

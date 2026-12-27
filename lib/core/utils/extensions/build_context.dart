@@ -54,6 +54,8 @@ extension BuildContextExtension on BuildContext {
       isLightMode ? AppLightColors.neutral1100 : AppDarkColors.neutral1100;
   Color get bgColor =>
       isLightMode ? AppLightColors.bgColor : AppDarkColors.bgColor;
+  Color get highlight =>
+      isLightMode ? AppLightColors.highlight : AppDarkColors.highlight;
 
   Size get screenSize => MediaQuery.of(this).size;
 
