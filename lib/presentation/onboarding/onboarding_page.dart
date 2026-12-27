@@ -35,6 +35,13 @@ class OnboardingPage extends GetView<OnboardingController> {
                 minimum: padAll16,
                 child: TextButton(
                   onPressed: controller.onSkip,
+                  // Sits on a bright picture, so it needs its own backdrop.
+                  style: context.isLightMode
+                      ? null
+                      : TextButton.styleFrom(
+                          foregroundColor: Colors.white,
+                          backgroundColor: Colors.black45,
+                        ),
                   child: Text('Skip'.tr, style: AppFonts.bMedium),
                 ),
               ),

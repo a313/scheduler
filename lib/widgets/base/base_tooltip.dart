@@ -31,7 +31,8 @@ class BaseTooltip extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(4),
-        color: Colors.black,
+        // The text is neutral100, which is dark in the dark theme.
+        color: context.isLightMode ? Colors.black : context.neutral1000,
       ),
       preferBelow: preferBelow,
       message: message,

@@ -3,6 +3,7 @@ import 'package:aio/domain/entities/feature.dart';
 import 'package:aio/presentation/home/components/side_nav_rail.dart';
 import 'package:aio/widgets/base/base_scafold_appbar.dart';
 import 'package:aio/widgets/platform_widget.dart';
+import 'package:aio/theme/app_dark_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -18,7 +19,9 @@ class HomePage extends GetView<HomeController> {
     return GetBuilder<HomeController>(builder: (controller) {
       return BaseScaffold(
         scaffoldKey: controller.scaffoldKey,
-        backgroundColor: context.primaryDark,
+        // Shows behind the status bar, above the app bar of each tab.
+        backgroundColor:
+            context.isLightMode ? context.primaryDark : AppDarkColors.appBar,
         resizeToAvoidBottomInset: false,
         bottomNavigationBar: PlatformWidget(
           mobile: BottomNavBar(

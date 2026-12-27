@@ -28,7 +28,7 @@ class ReportPage extends GetView<ReportController> {
                 controller.groupByClass.value
                     ? 'Group by student'.tr
                     : 'Group by class'.tr,
-                style: AppFonts.bSmall.copyWith(color: context.neutral100),
+                style: AppFonts.bSmall.copyWith(color: Colors.white),
               )))
         ],
         body: SafeArea(
@@ -73,7 +73,11 @@ class ReportPage extends GetView<ReportController> {
                         IconButton(
                           onPressed: controller.exportExcel,
                           icon: SvgPicture.asset(
-                              'assets/svg/Regular/FileXls.svg'),
+                            'assets/svg/Regular/FileXls.svg',
+                            colorFilter: context.isLightMode
+                                ? null
+                                : context.neutral800.filterSrcIn,
+                          ),
                         ),
                       ],
                     ),

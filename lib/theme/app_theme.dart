@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:aio/theme/app_light_colors.dart';
+import 'package:aio/theme/app_dark_colors.dart';
 
 class AppTheme {
   final lightTheme = ThemeData.light(useMaterial3: false).copyWith(
@@ -39,37 +40,51 @@ class AppTheme {
     visualDensity: VisualDensity.adaptivePlatformDensity,
   );
 
-  final darkTheme = ThemeData.dark(useMaterial3: false).copyWith(
-    textTheme: GoogleFonts.openSansTextTheme(),
-    //   iconTheme: const IconThemeData(color: AppDarkColors.iconColor, size: 28),
-    //   scaffoldBackgroundColor: AppDarkColors.neutral200,
-    //   primaryColor: AppDarkColors.neutral1100,
-    //   colorScheme: const ColorScheme.dark(
-    //     background: AppDarkColors.neutral100,
-    //     error: AppDarkColors.funcRadicalRed,
-    //   ),
-    //   highlightColor: Colors.transparent,
-    //   splashColor: Colors.transparent,
-    //   hoverColor: Colors.transparent,
-    //   disabledColor: AppDarkColors.neutral100.withOpacity(0.24),
-    //   cardColor: AppDarkColors.neutral100,
-    //   secondaryHeaderColor: AppDarkColors.primaryLight,
-    //   hintColor: AppDarkColors.primaryDark,
-    //   buttonTheme: const ButtonThemeData(
-    //     height: 48,
-    //     buttonColor: AppDarkColors.primaryLight,
-    //     disabledColor: AppDarkColors.neutral200,
-    //     hoverColor: AppDarkColors.primaryLight,
-    //     highlightColor: AppDarkColors.primaryLight,
-    //   ),
-    //   appBarTheme: const AppBarTheme(
-    //     color: AppDarkColors.neutral100,
-    //     centerTitle: true,
-    //     elevation: 0,
-    //     iconTheme: IconThemeData(color: AppDarkColors.funcCornflowerBlue),
-    //   ),
-    //   textSelectionTheme: const TextSelectionThemeData(
-    //     cursorColor: AppDarkColors.primaryDark,
-    //   ),
-  );
+  ThemeData get darkTheme {
+    final base = ThemeData.dark(useMaterial3: false);
+    const surface = AppDarkColors.neutral100;
+    const text = AppDarkColors.neutral1100;
+    const primary = AppDarkColors.primaryDark;
+    return base.copyWith(
+      // Without a base theme Google Fonts uses the light (black) text colors.
+      textTheme: GoogleFonts.openSansTextTheme(base.textTheme)
+          .apply(bodyColor: text, displayColor: text),
+      // Primary is a light tone here, so what sits on it is the dark surface.
+      colorScheme: const ColorScheme.dark(
+        primary: primary,
+        onPrimary: surface,
+        secondary: primary,
+        onSecondary: surface,
+        surface: surface,
+        onSurface: text,
+        error: AppDarkColors.funcRadicalRed,
+      ),
+      iconTheme:
+          const IconThemeData(color: AppDarkColors.iconColor, size: 28),
+      scaffoldBackgroundColor: surface,
+      canvasColor: surface,
+      cardColor: surface,
+      primaryColor: primary,
+      dividerColor: AppDarkColors.neutral300,
+      hintColor: AppDarkColors.neutral600,
+      highlightColor: Colors.transparent,
+      splashColor: Colors.transparent,
+      hoverColor: Colors.transparent,
+      appBarTheme: const AppBarTheme(
+        backgroundColor: AppDarkColors.appBar,
+        foregroundColor: text,
+        elevation: 0,
+        centerTitle: true,
+        iconTheme: IconThemeData(color: text),
+        actionsIconTheme: IconThemeData(color: text),
+      ),
+      bottomAppBarTheme: base.bottomAppBarTheme.copyWith(color: surface),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: primary,
+        foregroundColor: surface,
+      ),
+      textSelectionTheme: const TextSelectionThemeData(cursorColor: primary),
+      visualDensity: VisualDensity.adaptivePlatformDensity,
+    );
+  }
 }

@@ -12,6 +12,9 @@ abstract class FlashcardRepo {
 
   Future<void> setRemembered(int cardId, bool remembered);
 
+  /// Deletes a category and all of its cards.
+  Future<void> deleteCategory(int categoryId);
+
   /// Clears the remembered mark of every card in the category.
   Future<void> resetCategory(int categoryId);
 

@@ -6,6 +6,7 @@ import 'package:aio/domain/repo_abs/flashcard_repo_abs.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
+import '../../widgets/popups/two_option_popup.dart';
 import 'deck/flashcard_deck_page.dart';
 
 class FlashcardController extends BaseController {
@@ -41,5 +42,30 @@ class FlashcardController extends BaseController {
 
   void onTappedCategory(FlashcardCategory category) {
     Get.to(() => FlashcardDeckPage(category: category));
+  }
+
+  Future<bool> onDeleteCategory(FlashcardCategory category) async {
+    final confirmed = await showPopup<bool>(
+      TwoOptionPopup(
+        title: 'Warning',
+        desc: 'Delete flashcard category warning'.trParams({
+          'name': category.name,
+        }),
+        secondaryTitle: 'Cancel',
+        onSecondary: () => Get.back(result: false),
+        primaryTitle: 'Delete',
+        onPrimary: () => Get.back(result: true),
+      ),
+    );
+    if (confirmed != true) return false;
+
+    try {
+      await _repo.deleteCategory(category.id);
+      return true;
+    } catch (e) {
+      debugPrint('Delete flashcard category failed: $e');
+      showSnackBar('Cannot delete flashcard category'.tr);
+      return false;
+    }
   }
 }

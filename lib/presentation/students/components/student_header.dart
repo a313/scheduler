@@ -15,7 +15,11 @@ class StudentHeader extends StatelessWidget {
     return Container(
       height: 60,
       decoration: BoxDecoration(
-        color: classRoom.name.nameToColor(),
+        color: context.isLightMode
+            ? classRoom.name.nameToColor()
+            : Color.alphaBlend(
+                classRoom.name.nameToColor().withValues(alpha: 0.22),
+                context.neutral100),
         border: Border(
           bottom: BorderSide(
             color: context.neutral400,

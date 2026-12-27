@@ -65,6 +65,12 @@ class _FakeRepo extends FlashcardRepo {
   }
 
   @override
+  Future<void> deleteCategory(int categoryId) async {
+    sets.remove(categoryId);
+    _changes.add(null);
+  }
+
+  @override
   Future<void> resetCategory(int categoryId) async {
     remembered.removeWhere((id) => id ~/ 100 == categoryId);
     _changes.add(null);
@@ -108,10 +114,15 @@ void main() {
     expect(text('No flashcard sets yet'), findsOneWidget);
   });
 
-  testWidgets('a single category opens its cards directly', (tester) async {
+  testWidgets('a single category can be opened from the category list', (
+    tester,
+  ) async {
     await open(tester, {
       1: ['one', 'two'],
     });
+    expect(find.byType(PageView), findsNothing);
+    await tester.tap(text('Set 1'));
+    await tester.pumpAndSettle();
     expect(text('Set 1'), findsOneWidget);
     expect(text('one'), findsOneWidget);
     expect(text('1 / 2'), findsOneWidget);

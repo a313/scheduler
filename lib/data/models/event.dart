@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:get/get.dart' show Get, GetNavigation;
 import 'package:aio/core/converters.dart';
 import 'package:aio/core/utils/util.dart';
 import 'package:aio/data/models/class_room.dart';
@@ -87,9 +88,9 @@ sealed class Event with _$Event {
   Color get colorByType {
     switch (type) {
       case EventType.Origin:
-        return Colors.indigo;
+        return Get.isDarkMode ? Colors.indigo.shade200 : Colors.indigo;
       case EventType.Modified:
-        return Colors.black12;
+        return Get.isDarkMode ? Colors.white24 : Colors.black12;
       case EventType.GeneradeClass:
         return Colors.lightBlue;
       case EventType.GeneradeReminder:

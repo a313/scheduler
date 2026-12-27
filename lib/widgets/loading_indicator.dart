@@ -12,10 +12,13 @@ class LoadingIndicator extends StatelessWidget {
       child: Center(
         child: Container(
             padding: const EdgeInsets.all(16.0),
-            decoration: const BoxDecoration(
-                color: Colors.white, borderRadius: borRad08),
-            child: const CircularProgressIndicator(
-              color: Color(0xFF102693),
+            decoration: BoxDecoration(
+                color: context.isLightMode ? Colors.white : context.neutral300,
+                borderRadius: borRad08),
+            child: CircularProgressIndicator(
+              color: context.isLightMode
+                  ? const Color(0xFF102693)
+                  : context.primaryDark,
             )),
       ),
     );

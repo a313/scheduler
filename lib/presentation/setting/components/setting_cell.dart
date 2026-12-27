@@ -25,7 +25,14 @@ class SettingCell extends StatelessWidget {
         behavior: HitTestBehavior.translucent,
         child: Row(
           children: [
-            prefix?.paddingOnly(right: 12.0) ?? const SizedBox(),
+            if (prefix != null)
+              (context.isLightMode
+                      ? prefix!
+                      // The SVG icons are drawn in a dark color.
+                      : ColorFiltered(
+                          colorFilter: context.neutral800.filterSrcIn,
+                          child: prefix))
+                  .paddingOnly(right: 12.0),
             Expanded(child: Text(label)),
             if (content != null) Text(content!),
             suffix ??

@@ -4,6 +4,14 @@ import 'package:aio/core/utils/util.dart';
 import 'package:aio/theme/app_fonts.dart';
 import 'package:table_calendar/table_calendar.dart';
 
+/// The default weekday header of table_calendar is too dark for a dark theme.
+DaysOfWeekStyle daysOfWeekStyleOf(BuildContext context) => context.isLightMode
+    ? const DaysOfWeekStyle()
+    : DaysOfWeekStyle(
+        weekdayStyle: TextStyle(color: context.neutral700),
+        weekendStyle: TextStyle(color: context.primaryLight),
+      );
+
 class CalendarComponent extends StatefulWidget {
   const CalendarComponent({
     super.key,
@@ -42,7 +50,14 @@ class _CalendarComponentState extends State<CalendarComponent> {
             CalendarFormat.month: '',
             CalendarFormat.week: '',
           },
+          daysOfWeekStyle: daysOfWeekStyleOf(context),
           calendarStyle: CalendarStyle(
+              weekendTextStyle: context.isLightMode
+                  ? const TextStyle(color: Color(0xFF5A5A5A))
+                  : TextStyle(color: context.neutral800),
+              outsideTextStyle: context.isLightMode
+                  ? const TextStyle(color: Color(0xFFAEAEAE))
+                  : TextStyle(color: context.neutral500),
               defaultTextStyle: AppFonts.bSmall,
               selectedTextStyle:
                   AppFonts.bSmall.copyWith(color: context.neutral100),

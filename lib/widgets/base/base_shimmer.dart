@@ -1,3 +1,4 @@
+import 'package:aio/core/utils/util.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -16,8 +17,10 @@ class BaseShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Shimmer.fromColors(
-      baseColor: baseColor ?? const Color(0xffECEAEC),
-      highlightColor: highlightColor ?? const Color(0xffE3E1E3),
+      baseColor: baseColor ??
+          (context.isLightMode ? const Color(0xffECEAEC) : context.neutral300),
+      highlightColor: highlightColor ??
+          (context.isLightMode ? const Color(0xffE3E1E3) : context.neutral400),
       child: child,
     );
   }

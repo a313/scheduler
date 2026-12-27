@@ -78,6 +78,12 @@ class FlashcardRepoImpl extends FlashcardRepo {
   }
 
   @override
+  Future<void> deleteCategory(int categoryId) {
+    return (_db.delete(_db.flashcardCategoryTable)
+      ..where((t) => t.id.equals(categoryId))).go();
+  }
+
+  @override
   Future<void> resetCategory(int categoryId) {
     return (_db.update(_db.flashcardTable)..where(
       (t) => t.categoryId.equals(categoryId),

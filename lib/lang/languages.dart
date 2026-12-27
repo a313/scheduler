@@ -159,6 +159,9 @@ class Languages extends Translations {
           'This set has no cards': 'This set has no cards',
           'Cannot load flashcards': 'Cannot load flashcards',
           'Cannot update the card': 'Cannot update the card',
+          'Delete flashcard category warning':
+              'Delete @name and all of its flashcards?',
+          'Cannot delete flashcard category': 'Cannot delete flashcard category',
         },
         'vi': {
           'Filter': 'Lọc',
@@ -315,6 +318,9 @@ class Languages extends Translations {
           'This set has no cards': 'Bộ thẻ này chưa có thẻ nào',
           'Cannot load flashcards': 'Không tải được thẻ',
           'Cannot update the card': 'Không cập nhật được thẻ',
+          'Delete flashcard category warning':
+              'Xóa @name và toàn bộ thẻ trong danh mục này?',
+          'Cannot delete flashcard category': 'Không xóa được danh mục flashcard',
         },
       };
 }

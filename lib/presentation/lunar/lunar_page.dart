@@ -1,5 +1,4 @@
 import 'package:aio/core/utils/util.dart';
-import 'package:aio/theme/app_dark_colors.dart';
 import 'package:aio/theme/app_fonts.dart';
 import 'package:aio/widgets/base/base_scafold_appbar.dart';
 import 'package:flutter/material.dart';
@@ -7,6 +6,8 @@ import 'package:full_calender/enums/branch.dart';
 import 'package:full_calender/enums/language_name.dart';
 import 'package:get/get.dart';
 import 'package:table_calendar/table_calendar.dart';
+
+import '../events/components/calenar_component.dart';
 
 import 'components/default_day_cell.dart';
 import 'components/selected_day_cell.dart';
@@ -51,7 +52,7 @@ class LunarPage extends GetView<LunarController> {
                         style: TextStyle(
                           fontSize: 72,
                           fontWeight: FontWeight.w700,
-                        ).copyWith(color: AppDarkColors.funcCornflowerBlue),
+                        ).copyWith(color: context.funcCornflowerBlue),
                       ),
                       Text(
                         'NĂM ${lunar.stemBranchOfYear.name(LanguageName.vietNam).toUpperCase()}',
@@ -109,6 +110,7 @@ class LunarPage extends GetView<LunarController> {
                     return TodayDayCell(date: date, lunarDetail: lunarDetail);
                   },
                 ),
+                daysOfWeekStyle: daysOfWeekStyleOf(context),
                 calendarStyle: CalendarStyle(
                   defaultTextStyle: AppFonts.bMedium,
                   selectedTextStyle:

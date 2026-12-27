@@ -27,7 +27,7 @@ class AppDatabase extends _$AppDatabase {
   /// Raising it also makes the app read the flashcard files in `assets/docs`
   /// again (see `FlashcardDocsSync`).
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(

@@ -1,3 +1,4 @@
+import 'package:aio/core/utils/util.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -25,16 +26,17 @@ class CustomRefresher extends StatelessWidget {
       onRefresh: onRefresh,
       enablePullUp: onLoading != null,
       onLoading: onLoading,
-      header: const ClassicHeader(
-        refreshingIcon: Center(child: CupertinoActivityIndicator()),
+      header: ClassicHeader(
+        refreshingIcon: const Center(child: CupertinoActivityIndicator()),
         refreshingText: "",
         releaseText: "",
         completeText: "",
         idleText: "",
-        textStyle: TextStyle(color: Colors.black),
-        completeIcon: Center(child: CupertinoActivityIndicator()),
-        releaseIcon: Center(child: CupertinoActivityIndicator()),
-        idleIcon: Center(child: CupertinoActivityIndicator()),
+        textStyle: TextStyle(
+            color: context.isLightMode ? Colors.black : context.neutral700),
+        completeIcon: const Center(child: CupertinoActivityIndicator()),
+        releaseIcon: const Center(child: CupertinoActivityIndicator()),
+        idleIcon: const Center(child: CupertinoActivityIndicator()),
         failedText: "Đã có lỗi xảy ra",
       ),
       footer: const ClassicFooter(

@@ -64,6 +64,9 @@ class EventItem extends StatelessWidget {
                         onTap: () => onTappedEdit?.call(data),
                         child: SvgPicture.asset(
                           'assets/svg/Regular/PencilSimpleLine.svg',
+                          colorFilter: context.isLightMode
+                              ? null
+                              : context.neutral700.filterSrcIn,
                           width: 24,
                           height: 24,
                         ),

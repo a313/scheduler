@@ -5,11 +5,9 @@ import 'package:aio/widgets/base/base_scafold_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import 'deck/flashcard_deck_page.dart';
 import 'flashcard_controller.dart';
 
-/// Entry of the flashcard feature: the list of categories. With a single
-/// category its cards are shown right away.
+/// Entry of the flashcard feature: the list of categories.
 class FlashcardPage extends GetView<FlashcardController> {
   const FlashcardPage({super.key});
 
@@ -17,14 +15,6 @@ class FlashcardPage extends GetView<FlashcardController> {
   Widget build(BuildContext context) {
     return GetBuilder<FlashcardController>(
       builder: (c) {
-        if (c.categories.length == 1) {
-          final category = c.categories.first;
-          return FlashcardDeckPage(
-            // Reloads the cards when some are added or removed.
-            key: ValueKey((category.id, category.total)),
-            category: category,
-          );
-        }
         return BaseScaffoldAppBar(
           title: 'Flashcard'.tr,
           backgroundColor: context.neutral200,
@@ -43,11 +33,44 @@ class FlashcardPage extends GetView<FlashcardController> {
       separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (_, i) {
         final category = c.categories[i];
-        return _CategoryItem(
-          category: category,
-          onTap: () => c.onTappedCategory(category),
+        return Dismissible(
+          key: ValueKey(category.id),
+          direction: DismissDirection.endToStart,
+          confirmDismiss: (_) => c.onDeleteCategory(category),
+          background: _DeleteCategoryBackground(),
+          child: _CategoryItem(
+            category: category,
+            onTap: () => c.onTappedCategory(category),
+          ),
         );
       },
+    );
+  }
+}
+
+class _DeleteCategoryBackground extends StatelessWidget {
+  const _DeleteCategoryBackground();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      alignment: Alignment.centerRight,
+      padding: const EdgeInsets.only(right: 20),
+      decoration: BoxDecoration(
+        color: context.funcRadicalRed,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            'Delete'.tr,
+            style: AppFonts.pMedium.copyWith(color: context.neutral100),
+          ),
+          const SizedBox(width: 8),
+          Icon(Icons.delete_outline, color: context.neutral100),
+        ],
+      ),
     );
   }
 }

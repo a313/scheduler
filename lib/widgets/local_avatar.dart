@@ -54,7 +54,11 @@ class LocalAvatar extends StatelessWidget {
     return SizedBox(
       height: size,
       width: size,
-      child: SvgPicture.asset('assets/svg/Regular/UserCircle.svg'),
+      child: SvgPicture.asset(
+        'assets/svg/Regular/UserCircle.svg',
+        colorFilter:
+            context.isLightMode ? null : context.neutral600.filterSrcIn,
+      ),
     );
   }
 }

@@ -23,6 +23,8 @@ class OnboardPage extends StatefulWidget {
 class OnboardPageState extends State<OnboardPage> {
   @override
   Widget build(BuildContext context) {
+    // The pictures are bright in both themes, so the dark theme keeps dark text.
+    final overPicture = context.isLightMode ? null : Colors.black87;
     return Stack(
       alignment: Alignment.bottomCenter,
       children: [
@@ -46,7 +48,7 @@ class OnboardPageState extends State<OnboardPage> {
                     widget.title,
                     textAlign: TextAlign.center,
                     overflow: TextOverflow.clip,
-                    style: AppFonts.bMedium,
+                    style: AppFonts.bMedium.copyWith(color: overPicture),
                   ),
                 ],
               ),
@@ -55,7 +57,7 @@ class OnboardPageState extends State<OnboardPage> {
               ),
               Text(
                 widget.subTitle,
-                style: AppFonts.bSmall,
+                style: AppFonts.bSmall.copyWith(color: overPicture),
                 overflow: TextOverflow.clip,
                 textAlign: TextAlign.center,
               ),

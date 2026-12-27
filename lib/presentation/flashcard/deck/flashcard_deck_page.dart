@@ -118,7 +118,7 @@ class FlashcardDeckPage extends StatelessWidget {
                 onPressed: c.onStudyAgain,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: context.primaryDark,
-                  foregroundColor: Colors.white,
+                  foregroundColor: context.neutral100,
                   minimumSize: const Size(160, 48),
                 ),
                 child: Text('Study again'.tr),

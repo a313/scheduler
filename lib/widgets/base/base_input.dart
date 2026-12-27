@@ -162,7 +162,12 @@ class _Suffix extends StatelessWidget {
           },
           child: Padding(
             padding: const EdgeInsets.all(12),
-            child: SvgPicture.asset("assets/svg/Regular/XCircle.svg"),
+            child: SvgPicture.asset(
+              "assets/svg/Regular/XCircle.svg",
+              colorFilter: context.isLightMode
+                  ? null
+                  : context.neutral600.filterSrcIn,
+            ),
           ),
         ),
         if (obscureText)
