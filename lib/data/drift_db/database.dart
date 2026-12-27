@@ -24,8 +24,10 @@ class AppDatabase extends _$AppDatabase {
   /// For tests, e.g. `AppDatabase.forTesting(NativeDatabase.memory())`.
   AppDatabase.forTesting(super.executor);
 
+  /// Raising it also makes the app read the flashcard files in `assets/docs`
+  /// again (see `FlashcardDocsSync`).
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -47,6 +49,8 @@ class AppDatabase extends _$AppDatabase {
       if (from < 4) {
         await m.createTable(flashcardCategoryTable);
         await m.createTable(flashcardTable);
+      } else if (from < 5) {
+        await m.addColumn(flashcardTable, flashcardTable.number);
       }
     },
     // Needed for ON DELETE CASCADE on transcript lines and flashcards.

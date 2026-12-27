@@ -93,3 +93,5 @@ flutter:
     - assets/png/weather/small/
     - assets/png/weather/large/
     - assets/png/ekyc/
+
+    - assets/docs/

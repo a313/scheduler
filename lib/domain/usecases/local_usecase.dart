@@ -94,4 +94,16 @@ class LocalUseCases {
   Future<void> savedTranslateLanguages(List<String> codes) {
     return _.savedTranslateLanguages(codes);
   }
+
+  int? getFlashcardDocsVersion() {
+    return _.getFlashcardDocsVersion();
+  }
+
+  List<String> getFlashcardDocsNames() {
+    return _.getFlashcardDocsNames() ?? [];
+  }
+
+  Future<void> savedFlashcardDocs(int databaseVersion, List<String> names) {
+    return _.savedFlashcardDocs(databaseVersion, names);
+  }
 }

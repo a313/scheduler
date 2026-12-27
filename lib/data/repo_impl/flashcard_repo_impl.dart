@@ -1,6 +1,7 @@
 import 'package:aio/data/drift_db/database.dart';
 import 'package:aio/domain/entities/flashcard.dart';
 import 'package:aio/domain/repo_abs/flashcard_repo_abs.dart';
+import 'package:collection/collection.dart';
 import 'package:drift/drift.dart';
 
 /// Stores flashcards in the drift tables `flashcard_category_table` and
@@ -53,12 +54,13 @@ class FlashcardRepoImpl extends FlashcardRepo {
           ..where(
             (t) => t.categoryId.equals(categoryId) & t.rememberedAt.isNull(),
           )
-          ..orderBy([
-            (t) => switch (order) {
-              FlashcardOrder.random => OrderingTerm.random(),
-              FlashcardOrder.sequential => OrderingTerm.asc(t.id),
-            },
-          ]);
+          ..orderBy(switch (order) {
+            FlashcardOrder.random => [(t) => OrderingTerm.random()],
+            FlashcardOrder.sequential => [
+              (t) => OrderingTerm.asc(t.number),
+              (t) => OrderingTerm.asc(t.id),
+            ],
+          });
     final rows = await query.get();
     return rows
         .map((r) => Flashcard(id: r.id, title: r.title, explain: r.explain))
@@ -80,5 +82,85 @@ class FlashcardRepoImpl extends FlashcardRepo {
     return (_db.update(_db.flashcardTable)..where(
       (t) => t.categoryId.equals(categoryId),
     )).write(const FlashcardTableCompanion(rememberedAt: Value(null)));
+  }
+
+  @override
+  Future<void> syncDecks(
+    Map<String, List<FlashcardDraft>> decks, {
+    Iterable<String> removed = const [],
+  }) {
+    final names = removed.toList();
+    return _db.transaction(() async {
+      // Their cards go with them (ON DELETE CASCADE).
+      await (_db.delete(_db.flashcardCategoryTable)
+        ..where((t) => t.name.isIn(names))).go();
+      for (final MapEntry(key: name, value: drafts) in decks.entries) {
+        await _syncCards(await _categoryId(name), drafts);
+      }
+    });
+  }
+
+  /// Id of the category called [name], creating it if needed.
+  Future<int> _categoryId(String name) async {
+    final found =
+        await (_db.select(_db.flashcardCategoryTable)
+              ..where((t) => t.name.equals(name))
+              ..orderBy([(t) => OrderingTerm.asc(t.id)])
+              ..limit(1))
+            .getSingleOrNull();
+    if (found != null) return found.id;
+    return _db
+        .into(_db.flashcardCategoryTable)
+        .insert(
+          FlashcardCategoryTableCompanion.insert(
+            name: name,
+            createdAt: DateTime.now(),
+          ),
+        );
+  }
+
+  Future<void> _syncCards(int categoryId, List<FlashcardDraft> drafts) async {
+    final rows =
+        await (_db.select(_db.flashcardTable)
+              ..where((t) => t.categoryId.equals(categoryId))
+              ..orderBy([(t) => OrderingTerm.asc(t.id)]))
+            .get();
+    final numbered = {
+      for (final row in rows)
+        if (row.number != null) row.number!: row,
+    };
+    // Stored before cards had numbers: found by title, once.
+    final unnumbered = groupBy(
+      rows.where((row) => row.number == null),
+      (row) => row.title,
+    );
+
+    for (final draft in drafts) {
+      var row = numbered.remove(draft.number);
+      final sameTitle = unnumbered[draft.title];
+      if (row == null && sameTitle != null && sameTitle.isNotEmpty) {
+        row = sameTitle.removeAt(0);
+      }
+
+      final card = FlashcardTableCompanion(
+        categoryId: Value(categoryId),
+        number: Value(draft.number),
+        title: Value(draft.title),
+        explain: Value(draft.explain),
+      );
+      if (row == null) {
+        await _db.into(_db.flashcardTable).insert(card);
+      } else {
+        final id = row.id;
+        await (_db.update(_db.flashcardTable)
+          ..where((t) => t.id.equals(id))).write(card);
+      }
+    }
+
+    final gone = [
+      ...numbered.values.map((row) => row.id),
+      for (final same in unnumbered.values) ...same.map((row) => row.id),
+    ];
+    await (_db.delete(_db.flashcardTable)..where((t) => t.id.isIn(gone))).go();
   }
 }

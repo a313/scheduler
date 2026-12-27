@@ -136,4 +136,36 @@ void main() {
       },
     );
   }
+
+  test('upgrading from schema 4 adds the card number', () async {
+    final old = AppDatabase.forTesting(
+      NativeDatabase.memory(
+        setup: (raw) {
+          raw.execute('''
+          CREATE TABLE flashcard_category_table (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            created_at INTEGER NOT NULL)''');
+          raw.execute('''
+          CREATE TABLE flashcard_table (
+            id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            category_id INTEGER NOT NULL
+              REFERENCES flashcard_category_table (id) ON DELETE CASCADE,
+            title TEXT NOT NULL,
+            explain TEXT NOT NULL DEFAULT '',
+            remembered_at INTEGER)''');
+          raw.execute(
+            "INSERT INTO flashcard_category_table VALUES (1, 'Set', 0)",
+          );
+          raw.execute(
+            "INSERT INTO flashcard_table VALUES (1, 1, 'Kept', '', NULL)",
+          );
+          raw.execute('PRAGMA user_version = 4');
+        },
+      ),
+    );
+    final row = await old.select(old.flashcardTable).getSingle();
+    expect((row.title, row.number), ('Kept', null));
+    await old.close();
+  });
 }

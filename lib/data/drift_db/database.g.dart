@@ -2185,6 +2185,15 @@ class $FlashcardTableTable extends FlashcardTable
       'REFERENCES flashcard_category_table (id) ON DELETE CASCADE',
     ),
   );
+  static const VerificationMeta _numberMeta = const VerificationMeta('number');
+  @override
+  late final GeneratedColumn<int> number = GeneratedColumn<int>(
+    'number',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _titleMeta = const VerificationMeta('title');
   @override
   late final GeneratedColumn<String> title = GeneratedColumn<String>(
@@ -2221,6 +2230,7 @@ class $FlashcardTableTable extends FlashcardTable
   List<GeneratedColumn> get $columns => [
     id,
     categoryId,
+    number,
     title,
     explain,
     rememberedAt,
@@ -2247,6 +2257,12 @@ class $FlashcardTableTable extends FlashcardTable
       );
     } else if (isInserting) {
       context.missing(_categoryIdMeta);
+    }
+    if (data.containsKey('number')) {
+      context.handle(
+        _numberMeta,
+        number.isAcceptableOrUnknown(data['number']!, _numberMeta),
+      );
     }
     if (data.containsKey('title')) {
       context.handle(
@@ -2290,6 +2306,10 @@ class $FlashcardTableTable extends FlashcardTable
             DriftSqlType.int,
             data['${effectivePrefix}category_id'],
           )!,
+      number: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}number'],
+      ),
       title:
           attachedDatabase.typeMapping.read(
             DriftSqlType.string,
@@ -2316,6 +2336,10 @@ class $FlashcardTableTable extends FlashcardTable
 class flashcard_drift extends DataClass implements Insertable<flashcard_drift> {
   final int id;
   final int categoryId;
+
+  /// The card's number in its file in `assets/docs`. It identifies the card,
+  /// so its text can change without losing [rememberedAt].
+  final int? number;
   final String title;
   final String explain;
 
@@ -2324,6 +2348,7 @@ class flashcard_drift extends DataClass implements Insertable<flashcard_drift> {
   const flashcard_drift({
     required this.id,
     required this.categoryId,
+    this.number,
     required this.title,
     required this.explain,
     this.rememberedAt,
@@ -2333,6 +2358,9 @@ class flashcard_drift extends DataClass implements Insertable<flashcard_drift> {
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
     map['category_id'] = Variable<int>(categoryId);
+    if (!nullToAbsent || number != null) {
+      map['number'] = Variable<int>(number);
+    }
     map['title'] = Variable<String>(title);
     map['explain'] = Variable<String>(explain);
     if (!nullToAbsent || rememberedAt != null) {
@@ -2345,6 +2373,8 @@ class flashcard_drift extends DataClass implements Insertable<flashcard_drift> {
     return FlashcardTableCompanion(
       id: Value(id),
       categoryId: Value(categoryId),
+      number:
+          number == null && nullToAbsent ? const Value.absent() : Value(number),
       title: Value(title),
       explain: Value(explain),
       rememberedAt:
@@ -2362,6 +2392,7 @@ class flashcard_drift extends DataClass implements Insertable<flashcard_drift> {
     return flashcard_drift(
       id: serializer.fromJson<int>(json['id']),
       categoryId: serializer.fromJson<int>(json['categoryId']),
+      number: serializer.fromJson<int?>(json['number']),
       title: serializer.fromJson<String>(json['title']),
       explain: serializer.fromJson<String>(json['explain']),
       rememberedAt: serializer.fromJson<DateTime?>(json['rememberedAt']),
@@ -2373,6 +2404,7 @@ class flashcard_drift extends DataClass implements Insertable<flashcard_drift> {
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
       'categoryId': serializer.toJson<int>(categoryId),
+      'number': serializer.toJson<int?>(number),
       'title': serializer.toJson<String>(title),
       'explain': serializer.toJson<String>(explain),
       'rememberedAt': serializer.toJson<DateTime?>(rememberedAt),
@@ -2382,12 +2414,14 @@ class flashcard_drift extends DataClass implements Insertable<flashcard_drift> {
   flashcard_drift copyWith({
     int? id,
     int? categoryId,
+    Value<int?> number = const Value.absent(),
     String? title,
     String? explain,
     Value<DateTime?> rememberedAt = const Value.absent(),
   }) => flashcard_drift(
     id: id ?? this.id,
     categoryId: categoryId ?? this.categoryId,
+    number: number.present ? number.value : this.number,
     title: title ?? this.title,
     explain: explain ?? this.explain,
     rememberedAt: rememberedAt.present ? rememberedAt.value : this.rememberedAt,
@@ -2397,6 +2431,7 @@ class flashcard_drift extends DataClass implements Insertable<flashcard_drift> {
       id: data.id.present ? data.id.value : this.id,
       categoryId:
           data.categoryId.present ? data.categoryId.value : this.categoryId,
+      number: data.number.present ? data.number.value : this.number,
       title: data.title.present ? data.title.value : this.title,
       explain: data.explain.present ? data.explain.value : this.explain,
       rememberedAt:
@@ -2411,6 +2446,7 @@ class flashcard_drift extends DataClass implements Insertable<flashcard_drift> {
     return (StringBuffer('flashcard_drift(')
           ..write('id: $id, ')
           ..write('categoryId: $categoryId, ')
+          ..write('number: $number, ')
           ..write('title: $title, ')
           ..write('explain: $explain, ')
           ..write('rememberedAt: $rememberedAt')
@@ -2419,13 +2455,15 @@ class flashcard_drift extends DataClass implements Insertable<flashcard_drift> {
   }
 
   @override
-  int get hashCode => Object.hash(id, categoryId, title, explain, rememberedAt);
+  int get hashCode =>
+      Object.hash(id, categoryId, number, title, explain, rememberedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is flashcard_drift &&
           other.id == this.id &&
           other.categoryId == this.categoryId &&
+          other.number == this.number &&
           other.title == this.title &&
           other.explain == this.explain &&
           other.rememberedAt == this.rememberedAt);
@@ -2434,12 +2472,14 @@ class flashcard_drift extends DataClass implements Insertable<flashcard_drift> {
 class FlashcardTableCompanion extends UpdateCompanion<flashcard_drift> {
   final Value<int> id;
   final Value<int> categoryId;
+  final Value<int?> number;
   final Value<String> title;
   final Value<String> explain;
   final Value<DateTime?> rememberedAt;
   const FlashcardTableCompanion({
     this.id = const Value.absent(),
     this.categoryId = const Value.absent(),
+    this.number = const Value.absent(),
     this.title = const Value.absent(),
     this.explain = const Value.absent(),
     this.rememberedAt = const Value.absent(),
@@ -2447,6 +2487,7 @@ class FlashcardTableCompanion extends UpdateCompanion<flashcard_drift> {
   FlashcardTableCompanion.insert({
     this.id = const Value.absent(),
     required int categoryId,
+    this.number = const Value.absent(),
     required String title,
     this.explain = const Value.absent(),
     this.rememberedAt = const Value.absent(),
@@ -2455,6 +2496,7 @@ class FlashcardTableCompanion extends UpdateCompanion<flashcard_drift> {
   static Insertable<flashcard_drift> custom({
     Expression<int>? id,
     Expression<int>? categoryId,
+    Expression<int>? number,
     Expression<String>? title,
     Expression<String>? explain,
     Expression<DateTime>? rememberedAt,
@@ -2462,6 +2504,7 @@ class FlashcardTableCompanion extends UpdateCompanion<flashcard_drift> {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (categoryId != null) 'category_id': categoryId,
+      if (number != null) 'number': number,
       if (title != null) 'title': title,
       if (explain != null) 'explain': explain,
       if (rememberedAt != null) 'remembered_at': rememberedAt,
@@ -2471,6 +2514,7 @@ class FlashcardTableCompanion extends UpdateCompanion<flashcard_drift> {
   FlashcardTableCompanion copyWith({
     Value<int>? id,
     Value<int>? categoryId,
+    Value<int?>? number,
     Value<String>? title,
     Value<String>? explain,
     Value<DateTime?>? rememberedAt,
@@ -2478,6 +2522,7 @@ class FlashcardTableCompanion extends UpdateCompanion<flashcard_drift> {
     return FlashcardTableCompanion(
       id: id ?? this.id,
       categoryId: categoryId ?? this.categoryId,
+      number: number ?? this.number,
       title: title ?? this.title,
       explain: explain ?? this.explain,
       rememberedAt: rememberedAt ?? this.rememberedAt,
@@ -2492,6 +2537,9 @@ class FlashcardTableCompanion extends UpdateCompanion<flashcard_drift> {
     }
     if (categoryId.present) {
       map['category_id'] = Variable<int>(categoryId.value);
+    }
+    if (number.present) {
+      map['number'] = Variable<int>(number.value);
     }
     if (title.present) {
       map['title'] = Variable<String>(title.value);
@@ -2510,6 +2558,7 @@ class FlashcardTableCompanion extends UpdateCompanion<flashcard_drift> {
     return (StringBuffer('FlashcardTableCompanion(')
           ..write('id: $id, ')
           ..write('categoryId: $categoryId, ')
+          ..write('number: $number, ')
           ..write('title: $title, ')
           ..write('explain: $explain, ')
           ..write('rememberedAt: $rememberedAt')
@@ -4098,6 +4147,7 @@ typedef $$FlashcardTableTableCreateCompanionBuilder =
     FlashcardTableCompanion Function({
       Value<int> id,
       required int categoryId,
+      Value<int?> number,
       required String title,
       Value<String> explain,
       Value<DateTime?> rememberedAt,
@@ -4106,6 +4156,7 @@ typedef $$FlashcardTableTableUpdateCompanionBuilder =
     FlashcardTableCompanion Function({
       Value<int> id,
       Value<int> categoryId,
+      Value<int?> number,
       Value<String> title,
       Value<String> explain,
       Value<DateTime?> rememberedAt,
@@ -4151,6 +4202,11 @@ class $$FlashcardTableTableFilterComposer
   });
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get number => $composableBuilder(
+    column: $table.number,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4208,6 +4264,11 @@ class $$FlashcardTableTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get number => $composableBuilder(
+    column: $table.number,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get title => $composableBuilder(
     column: $table.title,
     builder: (column) => ColumnOrderings(column),
@@ -4259,6 +4320,9 @@ class $$FlashcardTableTableAnnotationComposer
   });
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get number =>
+      $composableBuilder(column: $table.number, builder: (column) => column);
 
   GeneratedColumn<String> get title =>
       $composableBuilder(column: $table.title, builder: (column) => column);
@@ -4332,12 +4396,14 @@ class $$FlashcardTableTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 Value<int> categoryId = const Value.absent(),
+                Value<int?> number = const Value.absent(),
                 Value<String> title = const Value.absent(),
                 Value<String> explain = const Value.absent(),
                 Value<DateTime?> rememberedAt = const Value.absent(),
               }) => FlashcardTableCompanion(
                 id: id,
                 categoryId: categoryId,
+                number: number,
                 title: title,
                 explain: explain,
                 rememberedAt: rememberedAt,
@@ -4346,12 +4412,14 @@ class $$FlashcardTableTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 required int categoryId,
+                Value<int?> number = const Value.absent(),
                 required String title,
                 Value<String> explain = const Value.absent(),
                 Value<DateTime?> rememberedAt = const Value.absent(),
               }) => FlashcardTableCompanion.insert(
                 id: id,
                 categoryId: categoryId,
+                number: number,
                 title: title,
                 explain: explain,
                 rememberedAt: rememberedAt,

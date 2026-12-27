@@ -19,6 +19,20 @@ class FlashcardCategory {
   final int remaining;
 }
 
+/// A card read from a file, not stored yet.
+class FlashcardDraft {
+  const FlashcardDraft({
+    required this.title,
+    required this.explain,
+    this.number,
+  });
+
+  /// Identifies the card within its file. Null when the file repeats it.
+  final int? number;
+  final String title;
+  final String explain;
+}
+
 class Flashcard {
   const Flashcard({
     required this.id,

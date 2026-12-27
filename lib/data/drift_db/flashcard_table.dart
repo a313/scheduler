@@ -21,6 +21,11 @@ class FlashcardTable extends Table {
         #id,
         onDelete: KeyAction.cascade,
       )();
+
+  /// The card's number in its file in `assets/docs`. It identifies the card,
+  /// so its text can change without losing [rememberedAt].
+  IntColumn get number => integer().nullable()();
+
   TextColumn get title => text()();
   TextColumn get explain => text().withDefault(const Constant(''))();
 

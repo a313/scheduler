@@ -11,6 +11,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 
 class _FakeRepo extends FlashcardRepo {
+  @override
+  Future<void> syncDecks(
+    Map<String, List<FlashcardDraft>> decks, {
+    Iterable<String> removed = const [],
+  }) async {}
+
   _FakeRepo(this.sets);
 
   /// Card titles per category id.

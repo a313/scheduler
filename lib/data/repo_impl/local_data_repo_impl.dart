@@ -177,4 +177,22 @@ class LocalDataImpl extends LocalDataRepo {
   Future<void> savedTranslateLanguages(List<String> codes) {
     return _.write(TRANSLATE_LANGUAGES, codes);
   }
+
+  @override
+  int? getFlashcardDocsVersion() {
+    return _.read<int>(FLASHCARD_DOCS_VERSION);
+  }
+
+  @override
+  List<String>? getFlashcardDocsNames() {
+    final t = _.read(FLASHCARD_DOCS_NAMES);
+    if (t == null) return null;
+    return List<String>.from(t);
+  }
+
+  @override
+  Future<void> savedFlashcardDocs(int databaseVersion, List<String> names) async {
+    await _.write(FLASHCARD_DOCS_NAMES, names);
+    await _.write(FLASHCARD_DOCS_VERSION, databaseVersion);
+  }
 }

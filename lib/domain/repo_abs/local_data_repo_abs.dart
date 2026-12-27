@@ -16,6 +16,8 @@ const LAST_PERIODS = "_last_periods";
 const PERIODS_DURATION = "_periods_duration";
 const THEME = "_theme";
 const TRANSLATE_LANGUAGES = "_translate_languages";
+const FLASHCARD_DOCS_VERSION = "_flashcard_docs_version";
+const FLASHCARD_DOCS_NAMES = "_flashcard_docs_names";
 
 abstract class LocalDataRepo {
   void setPassIntro(bool value);
@@ -67,4 +69,12 @@ abstract class LocalDataRepo {
   List<String>? getTranslateLanguages();
 
   Future<void> savedTranslateLanguages(List<String> codes);
+
+  /// Database version at which `assets/docs` was last imported.
+  int? getFlashcardDocsVersion();
+
+  /// Categories created from the files in `assets/docs`.
+  List<String>? getFlashcardDocsNames();
+
+  Future<void> savedFlashcardDocs(int databaseVersion, List<String> names);
 }

@@ -26,17 +26,27 @@ class FlashcardDeckPage extends StatelessWidget {
       builder:
           (c) => BaseScaffoldAppBar(
             title: category.name,
-            backgroundColor: context.neutral200,
+            // Same as the card, which covers the whole body.
+            backgroundColor: context.neutral100,
             actions: [
               if (c.cards.isNotEmpty)
                 Center(
                   child: Padding(
-                    padding: const EdgeInsets.only(right: 16),
+                    padding: const EdgeInsets.only(right: 4),
                     child: Text(
                       '${c.index + 1} / ${c.cards.length}',
                       style: AppFonts.pSmall.copyWith(color: Colors.white),
                     ),
                   ),
+                ),
+              if (c.cards.isNotEmpty)
+                IconButton(
+                  tooltip: 'Mark as remembered'.tr,
+                  icon: const Icon(
+                    Icons.check_circle_outline,
+                    color: Colors.white,
+                  ),
+                  onPressed: () => c.onRemember(c.cards[c.index]),
                 ),
             ],
             body: _body(context, c),
@@ -49,14 +59,6 @@ class FlashcardDeckPage extends StatelessWidget {
     return Column(
       children: [
         Expanded(child: c.cards.isEmpty ? _finished(context, c) : _pager(c)),
-        if (c.cards.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 16),
-            child: Text(
-              'Swipe to change cards'.tr,
-              style: AppFonts.pSmall.copyWith(color: context.neutral800),
-            ),
-          ),
         if (c.undoCard != null) _UndoBar(onUndo: c.onUndo),
       ],
     );
@@ -77,14 +79,10 @@ class FlashcardDeckPage extends StatelessWidget {
               itemCount: c.cards.length == 1 ? 1 : null,
               itemBuilder: (_, page) {
                 final card = c.cards[page % c.cards.length];
-                return Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: FlashcardView(
-                    card: card,
-                    showExplain: c.showExplain,
-                    onToggleExplain: c.toggleExplain,
-                    onRemember: () => c.onRemember(card),
-                  ),
+                return FlashcardView(
+                  card: card,
+                  showExplain: c.showExplain,
+                  onToggleExplain: c.toggleExplain,
                 );
               },
             ),
@@ -141,7 +139,7 @@ class _UndoBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      margin: const EdgeInsets.all(8),
       padding: const EdgeInsets.only(left: 16, right: 4),
       height: 52,
       decoration: BoxDecoration(
